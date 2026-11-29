@@ -124,9 +124,9 @@ CREATE TABLE Anotaciones
 CONSTRAINT fk_Anotaciones_Inspector FOREIGN KEY (Inspector) REFERENCES Inspectores (oid_Persona),
 CONSTRAINT fk_Anotaciones_Centro FOREIGN KEY (Centro) REFERENCES CentrosEducativos (Identificacion));
 
-
+CREATE SEQUENCE seqActividad START WITH 1 INCREMENT BY 1;
 CREATE TABLE Visitas (
-    oid_Visita SMALLINT PRIMARY KEY AUTO_INCREMENT,
+    oid_Visita SMALLINT PRIMARY KEY DEFAULT (NEXT VALUE FOR seqActividad),
     Fecha DATE,
     HoraInicio TIME NOT NULL,
     HoraFin TIME,
@@ -134,11 +134,11 @@ CREATE TABLE Visitas (
     Responsable INT NOT NULL,
     Jefe INT NOT NULL,
     Centro INT NOT NULL,
-    -- En la mayoria de atributos pienso que puede ser NULL (no pongo NOT NULL), por ejemplo, la Hora cuando la Visita sigue en estado 'Pendiente'
+    -- En la mayoria de atributos puede ser NULL (no corresponde NOT NULL), por ejemplo, la Hora cuando la Visita sigue en estado 'Pendiente'
 
     FOREIGN KEY (Responsable) REFERENCES Inspectores(oid_Persona),
-    FOREIGN KEY (Jefe) REFERENCES Inspectores(oid_Persona),            -- No voy a anadir ON DELETE ni ON UPDATE en las FK porque voy a considerar que un Inspector
-    FOREIGN KEY (Centro) REFERENCES CentrosEducativos(Identificacion), -- o un Centro con Visitas asociadas NO se puede borrar ,es decir, aplica, por defecto, RESTRICT
+    FOREIGN KEY (Jefe) REFERENCES Inspectores(oid_Persona),            -- No voy a anadir ON DELETE ni ON UPDATE en las FK porque un Inspector
+    FOREIGN KEY (Centro) REFERENCES CentrosEducativos(Identificacion), -- o un Centro con Visitas asociadas NO se puede borrar, es decir, aplica por defecto RESTRICT
     
     CONSTRAINT chVisitasHorasInicioFin CHECK (HoraInicio < HoraFin)
 );
@@ -152,8 +152,7 @@ CREATE TABLE Informes (
 );
 
 CREATE TABLE Tareas (
-    oid_Tarea SMALLINT PRIMARY KEY AUTO_INCREMENT,
-    Fecha DATE,
+    oid_Tarea SMALLINT PRIMARY KEY DEFAULT (NEXT VALUE FOR seqActividad),    Fecha DATE,
     HoraInicio TIME NOT NULL,
     HoraFin TIME,
     Descripcion TEXT,
@@ -165,6 +164,7 @@ CREATE TABLE Tareas (
 
     CONSTRAINT chTareasHorasInicioFin CHECK (HoraInicio < HoraFin)
 );
+
 CREATE TABLE Desplazamientos (
     oid_Visita SMALLINT NOT NULL,          -- mismo tipo que Visitas.oid_Visita
     HoraSalida TIME NOT NULL,
