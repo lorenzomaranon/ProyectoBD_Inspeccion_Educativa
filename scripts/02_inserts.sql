@@ -1,1 +1,0 @@
-USE inspeccion_educativa;
