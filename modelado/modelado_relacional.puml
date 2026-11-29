@@ -60,7 +60,7 @@ entity Visitas {
 entity Informes {
     oid_Visita : int <<PK>> <<FK>> -> Visitas
     --
-    Prioridad : e_Priorida
+    Prioridad : e_Priorida 
     Observacion : text
 }
 
@@ -204,9 +204,8 @@ note as RN03
 end note
 
 note as RN04
-  RN-04: El sistema debe evitar que una cita no finalizada y
-  con fecha asignada tenga una fecha anterior a la actual.
-end note
+  RN-04: El sistema debe evitar que se asigne a una 
+  cita una fecha anterior a la actual
 
 note as RN05
   RN-05: El sistema debe evitar que un inspector pueda tener
