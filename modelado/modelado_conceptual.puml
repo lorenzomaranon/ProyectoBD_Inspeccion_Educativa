@@ -2,18 +2,7 @@
 hide methods
 skinparam ClassAttributeIconSize 0
 '----------------------------------'
-/'
-PASOS RECOMENDADOS PARA CONSTRUIR EL MODELO CONCEPTUAL:
-  1. Analizar la información sobre el dominio del problema (glosario) y los requisitos.
-  2. Identificar posibles entidades y atributos.
-  3. Identificar posibles asociaciones.
-  4. Construir incrementalmente el modelo conceptual e identificar las multiplicidades de las asociaciones.
-  5. Identificar clasificaciones entre entidades con propiedades (atributos y/o asociaciones) comunes.
-  6. Identificar composiciones entre entidades.
-  7. Añadir las restricciones que no puedan expresarse gráficamente.
-  8. Validar con posibles escenarios mediante diagramas de objetos.
-  9. Registrar todos aquellos problemas semánticos que deban ser aclarados con clientes y usuarios.
-'/
+
 title INSPECCIÓN EDUCATIVA CÁDIZ
 
 skinparam shadowing false
