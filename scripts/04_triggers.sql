@@ -129,7 +129,7 @@ END//
 
 DELIMITER ;
 
--- RN-09: El sistema debe evitar que un tutor pida cita sobre un alumno del que no es tutor legal.
+-- RN-09: solo un tutor legal del alumno puede solicitar la cita.
 DELIMITER //
 
 CREATE OR REPLACE TRIGGER trCitasTutelasIns
@@ -137,21 +137,25 @@ BEFORE INSERT ON Citas
 FOR EACH ROW
 BEGIN
     IF NOT EXISTS(SELECT 1 FROM Tutelas WHERE Tutor = NEW.Tutor and Alumno = NEW.Alumno) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Solo tutores legales pueden solicitar una cita para ese alumno';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RN-09: solo un tutor legal del alumno puede solicitar la cita';
     END IF;
 END //
 
 DELIMITER ;
 
--- Otro para los UPDATEs
+-- Otro para el UPDATE (RN-09): solo comprueba si cambia el 'Tutor' o el 'Alumno':
 DELIMITER //
 
 CREATE OR REPLACE TRIGGER trCitasTutelasUpd
 BEFORE UPDATE ON Citas
 FOR EACH ROW
-BEGIN
-    IF NOT EXISTS(SELECT 1 FROM Tutelas WHERE Tutor = NEW.Tutor and Alumno = NEW.Alumno) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Solo tutores legales pueden solicitar una cita para ese alumno';
+BEGIN -- 2 filtros:
+    -- Ha habido alguna modificacion de tutor o alumno? sino no se hace nada.
+    IF NOT (NEW.Tutor = OLD.Tutor AND NEW.Alumno = OLD.Alumno) THEN
+        -- existe esa tutela?
+        IF NOT EXISTS(SELECT 1 FROM Tutelas WHERE Tutor = NEW.Tutor and Alumno = NEW.Alumno) THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RN-09: solo un tutor legal del alumno puede solicitar la cita';
+        END IF;
     END IF;
 END //
 
