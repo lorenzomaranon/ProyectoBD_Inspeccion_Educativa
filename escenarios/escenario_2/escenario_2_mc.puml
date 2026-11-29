@@ -1,0 +1,180 @@
+@startuml escenario_2_mc
+hide methods
+skinparam ClassAttributeIconSize 0
+'----------------------------------'
+
+title Escenario 2: clases del modelo conceptual que intervienen (en amarillo)
+
+skinparam shadowing false
+
+' REGLAS DE NEGOCIO: una nota por regla, con un alias único (RN01, RN02...).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'CLASES:'
+class Inspector #FFD966 {
+  esJefe: bool
+}
+
+class "Centro Educativo" as CentroEducativo #FFD966 {
+    Identificacion {unique}
+    Nombre {unique}
+    Ubicación: string
+    Prioridad: e_Prioridad
+    KmDesdeCadiz: real
+}
+
+class Desplazamiento #FFD966 {
+    HoraSalida: time
+    HoraLlegadaDomicilio: time [0..1]
+    Origen: string [0..1]
+    Km: real [0..1]
+}
+
+class Dieta #FFD966 {
+    Almuerzo: bool 
+    /Importe
+}
+
+class Cita #FFD966 {
+    Fecha [0..1]: date
+    Hora [0..1]: time
+    Titulo: string
+    TextoSolicitud: string
+    Num_solicitud {unique}
+    DocumentaciónAdjunta [0..*]
+    Estado: e_EstadoCita
+    Prioridad: e_Prioridad [0..1]
+    Procedencia: e_Procedencia
+}
+
+class Anotacion #FFD966 {
+    Fecha: date
+    Titulo: string
+    Descripcion: string
+    Prioridad: e_Prioridad
+}
+
+class Actividad #FFD966 {
+    Fecha
+    HoraInicio
+    HoraFin [0..1]
+}
+
+class Visita #FFD966 {
+     Estado: e_EstadoVisita
+}
+
+class Informe #FFD966 { 
+    Prioridad: e_Prioridad
+    Observacion
+    }
+
+class Tarea #EEEEEE {
+    Descripcion
+}
+
+class DiasAsuntosPersonales #FFD966 {
+    DiasSolicitados: int
+    /DiasRestantes
+}
+
+class Curso #FFD966 {
+    Nombre {unique}    
+    DiasTotales: int
+    TarifaKm: real
+    PlusAlmuerzo: real
+}
+
+class Zona #FFD966 {
+    Codigo {unique}
+    Nombre {unique}
+}
+
+class Persona #FFD966 {
+    Nombre
+    Apellidos
+    DNI {unique}
+}
+
+class Alumno #FFD966 {
+
+}
+
+class Profesor #FFD966 {
+    asignaturasImparte[1..*]
+    
+}
+
+class TutorLegal #FFD966 {
+    
+}
+
+class Tutela #FFD966 {
+  parentesco: e_Parentesco
+}
+
+
+
+
+
+
+'Herencias'
+
+Persona <|-- Alumno: {solapada, completa}
+Persona <|-- Profesor
+Persona <|-- Inspector
+Persona <|-- TutorLegal
+Actividad <|-- Visita
+Actividad <|-- Tarea: {disjunta, completa}
+
+'Asociaciones'
+
+Zona "1" -- "*" CentroEducativo
+Inspector "*" -- "1" Zona: trabajaEn >
+Inspector "1" -- "*" Anotacion: redacta >
+Inspector "1 jefe" -- "*" Actividad: asigna >
+Inspector "1 responsable" -- "*" Actividad: realiza >
+Inspector "0..1" -- "*" Cita : atiende >
+TutorLegal "1..*" -- "1..*" Alumno : responsableDe > 
+(TutorLegal, Alumno) .. Tutela
+TutorLegal "1" -- "*" Cita : solicita >
+Visita *-- "0..1" Informe
+Visita *-- "0..1" Desplazamiento : existe >
+Desplazamiento *-- "0..1" Dieta : requiere >
+CentroEducativo "1" -- "*" Visita: recibe >
+CentroEducativo "1" -- "*" Alumno
+CentroEducativo "1" -- "*" Profesor: < trabajaEn
+CentroEducativo "0..1" -- "1" Profesor: esResponsable <
+CentroEducativo "1" -- "*" Anotacion: trataSobre <
+Alumno "1" -- "*" Cita: trataSobre <
+Inspector "*" -- "*" Curso
+(Inspector, Curso) .. DiasAsuntosPersonales:cuentaCon
+'Reglas de negocio (.. dibuja una línea discontinua sin flecha hacia cada clase afectada)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@enduml

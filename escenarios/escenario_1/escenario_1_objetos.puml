@@ -1,0 +1,101 @@
+@startuml escenario_1_objetos
+title Escenario 1: Una jornada con dos centros y regreso a casa a las 16:00
+skinparam shadowing false
+skinparam dpi 140
+skinparam nodesep 35
+skinparam ranksep 55
+
+object "carmen : Inspector" as carmen #FFF2CC {
+  Nombre = "Carmen"
+  Apellidos = "Soto Lara"
+  esJefe = true
+}
+object "lucia : Inspector" as lucia #FFF2CC {
+  Nombre = "Lucía"
+  Apellidos = "Prado Gil"
+  esJefe = false
+}
+object "bahia : Zona" as zona {
+  Codigo = 1
+  Nombre = "Bahía de Cádiz"
+}
+object "iesAzul : CentroEducativo" as c1 #DDEBF7 {
+  Nombre = "IES Bahía Azul"
+  Prioridad = media
+  KmDesdeCadiz = 15
+}
+object "salinas : CentroEducativo" as c2 #DDEBF7 {
+  Nombre = "CEIP Las Salinas"
+  Prioridad = alta (esperada)
+  KmDesdeCadiz = 16
+}
+object "v1 : Visita" as v1 #E2F0D9 {
+  Fecha = 09/12/2026
+  HoraInicio = 09:00
+  HoraFin = 11:00
+  Estado = Finalizada
+}
+object "v2 : Visita" as v2 #E2F0D9 {
+  Fecha = 09/12/2026
+  HoraInicio = 12:00
+  HoraFin = 14:30
+  Estado = Finalizada
+}
+object "t1 : Tarea" as t1 #E2F0D9 {
+  Fecha = 09/12/2026
+  HoraInicio = 17:00
+  HoraFin = 18:00
+  Descripcion = "Redactar informes"
+}
+object "i1 : Informe" as i1 {
+  Prioridad = media
+}
+object "i2 : Informe" as i2 {
+  Prioridad = alta
+}
+object "d1 : Desplazamiento" as d1 #FCE4D6 {
+  HoraSalida = 08:30
+  (sale de Cádiz)
+}
+object "d2 : Desplazamiento" as d2 #FCE4D6 {
+  HoraSalida = 11:15
+  Origen = "IES Bahía Azul"
+  Km = 9
+  HoraLlegadaDomicilio = 16:00
+}
+object "dt1 : Dieta" as dt1 #FCE4D6 {
+  Almuerzo = false
+  /Importe = 3,60
+}
+object "dt2 : Dieta" as dt2 #FCE4D6 {
+  Almuerzo = true
+  /Importe = 22,16
+}
+object "c2627 : Curso" as curso {
+  Nombre = "2026-27"
+  TarifaKm = 0,24
+  PlusAlmuerzo = 20
+}
+
+carmen -down- v1 : asigna
+carmen -down- v2 : asigna
+carmen -down- t1 : asigna
+lucia -down- v1 : realiza
+lucia -down- v2 : realiza
+lucia -down- t1 : realiza
+carmen -up- zona : trabajaEn
+lucia -up- zona : trabajaEn
+zona -- c1
+zona -- c2
+c1 -- v1 : recibe
+c2 -- v2 : recibe
+v1 -down- i1
+v2 -down- i2
+v1 -down- d1 : existe
+v2 -down- d2 : existe
+d1 -down- dt1 : requiere
+d2 -down- dt2 : requiere
+curso .up. dt1 : tarifa (RN-01)
+curso .up. dt2 : tarifa y plus
+
+@enduml

@@ -1,0 +1,123 @@
+@startuml escenario_2_objetos
+title Escenario 2: Una familia pide cita y el caso acaba en una visita
+skinparam shadowing false
+skinparam dpi 140
+skinparam nodesep 35
+skinparam ranksep 55
+
+object "marta : TutorLegal" as marta #F4DDF4 {
+  Nombre = "Marta"
+  Apellidos = "Ruiz Domínguez"
+}
+object "hugo : Alumno" as hugo #F4DDF4 {
+  Nombre = "Hugo"
+  Apellidos = "Gil Ruiz"
+}
+object "tm : Tutela" as tm #F4DDF4 {
+  parentesco = Madre
+}
+object "elena : Profesor, TutorLegal" as elena #F4DDF4 {
+  Nombre = "Elena"
+  Apellidos = "Cano Ortega"
+  asignaturasImparte = [Lengua]
+}
+object "noa : Alumno" as noa #F4DDF4 {
+  Nombre = "Noa"
+  Apellidos = "Cruz Cano"
+}
+object "te : Tutela" as te #F4DDF4 {
+  parentesco = Madre
+}
+object "andres : Profesor" as andres #F4DDF4 {
+  Nombre = "Andrés"
+  Apellidos = "Vega Romero"
+  asignaturasImparte = [Matemáticas]
+}
+object "mirador : CentroEducativo" as c1 #DDEBF7 {
+  Nombre = "IES Mirador de la Peña"
+  KmDesdeCadiz = 65
+  Prioridad = alta (esperada)
+}
+object "sierra : Zona" as zona {
+  Nombre = "Sierra de Cádiz"
+}
+object "cita1 : Cita" as cita #FFE699 {
+  Num_solicitud = 1
+  Fecha = 10/12/2026
+  Hora = 10:00
+  Estado = Concertada
+  Prioridad = urgente
+  Procedencia = Portal_Citas
+  DocumentaciónAdjunta = [relato.pdf, correos.pdf]
+}
+object "a1 : Anotacion" as a1 #FFE699 {
+  Fecha = 10/12/2026
+  Titulo = "Convivencia"
+  Prioridad = alta
+}
+object "javier : Inspector" as javier #FFF2CC {
+  Nombre = "Javier"
+  Apellidos = "Mena Prieto"
+  esJefe = false
+}
+object "carmen : Inspector" as carmen #FFF2CC {
+  Nombre = "Carmen"
+  Apellidos = "Soto Lara"
+  esJefe = true
+}
+object "v1 : Visita" as v1 #E2F0D9 {
+  Fecha = 11/12/2026
+  HoraInicio = 09:00
+  HoraFin = 13:00
+  Estado = Finalizada
+}
+object "i1 : Informe" as i1 #E2F0D9 {
+  Prioridad = alta
+}
+object "d1 : Desplazamiento" as d1 #FCE4D6 {
+  HoraSalida = 07:45
+  HoraLlegadaDomicilio = 15:20
+}
+object "dt1 : Dieta" as dt1 #FCE4D6 {
+  Almuerzo = true
+  /Importe = 35,60
+}
+object "c2627 : Curso" as curso {
+  Nombre = "2026-27"
+  DiasTotales = 4
+  TarifaKm = 0,24
+  PlusAlmuerzo = 20
+}
+object "dap : DiasAsuntosPersonales" as dap {
+  DiasSolicitados = 3
+  /DiasRestantes = 1
+}
+
+marta -- tm
+tm -- hugo
+elena -- te
+te -- noa
+marta -- cita : solicita
+cita -- hugo : trataSobre
+hugo -- c1
+noa -- c1
+elena -- c1 : trabajaEn
+elena -- c1 : esResponsable
+andres -- c1 : trabajaEn
+zona -- c1
+javier -- zona : trabajaEn
+carmen -- zona : trabajaEn
+javier -- cita : atiende
+javier -- a1 : redacta
+a1 -- c1 : trataSobre
+carmen -- v1 : asigna
+javier -- v1 : realiza
+c1 -- v1 : recibe
+v1 -- i1
+v1 -- d1 : existe
+d1 -- dt1 : requiere
+javier -- dap
+dap -- curso
+curso .. dt1 : tarifa y plus
+
+@enduml
