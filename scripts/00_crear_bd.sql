@@ -31,6 +31,13 @@ DROP TRIGGER IF EXISTS trCursosDiasTotales;
 DROP PROCEDURE IF EXISTS comprobarDesplazamiento;
 DROP PROCEDURE IF EXISTS comprobarDiasSolicitados;
 
+DROP TRIGGER IF EXISTS trCitasTutelasIns;
+DROP TRIGGER IF EXISTS trCitasTutelasUpd;
+DROP TRIGGER IF EXISTS trCitasFechasIns;
+DROP TRIGGER IF EXISTS trCitasFechasUpd;
+DROP PROCEDURE IF EXISTS comprobarTutorAlumno;
+DROP PROCEDURE IF EXISTS comprobarCitaFechaPasada;
+
 DROP TABLE IF EXISTS Dietas;
 DROP TABLE IF EXISTS Desplazamientos;
 DROP TABLE IF EXISTS DiasAsuntosPersonales;
