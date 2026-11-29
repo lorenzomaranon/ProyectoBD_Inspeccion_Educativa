@@ -54,7 +54,7 @@ CREATE TABLE Profesores (
     CONSTRAINT fk_profesores_centro FOREIGN KEY (Centro) REFERENCES CentrosEducativos (Identificacion) ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT fk_profesores_centro_responsable FOREIGN KEY (CentroResponsable) REFERENCES CentrosEducativos (Identificacion) ON UPDATE CASCADE ON DELETE SET NULL,
     CONSTRAINT ak_profesores_centroresponsable UNIQUE (CentroResponsable)
-    -- R-11 (el responsable trabaja en ese centro) se comprueba con triggers en 04_triggers.sql:
+    -- RN-13 (el responsable trabaja en ese centro) se comprueba con triggers en 04_triggers.sql:
     -- MySQL no admite CHECK sobre columnas con acciones referenciales (CASCADE / SET NULL)
 );
 
