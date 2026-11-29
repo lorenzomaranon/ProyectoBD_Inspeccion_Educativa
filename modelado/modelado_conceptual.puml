@@ -9,11 +9,12 @@ skinparam shadowing false
 
 ' REGLAS DE NEGOCIO: una nota por regla, con un alias único (RN01, RN02...).
 note as RN01
-  RN-01: El primer desplazamiento del día parte de Cádiz y sus 
-  km son los KmDesdeCadiz del centro visitado. Si después se desplaza 
-  a otro centro sin volver a Cádiz, se registran el origen, el destino 
-  y los km de ese tramo. Los km del día se suman y se multiplican por 
-  la tarifa vigente (0,24 €/km, sujeta a cambios), acorde a la legislación vigente.
+  RN-01: El primer desplazamiento del día parte de Cádiz y 
+  sus km son los KmDesdeCadiz del centro visitado. Si después 
+  se desplaza a otro centro sin volver a Cádiz, se registran 
+  el origen y los km de ese tramo. Los km del día se suman y 
+  se multiplican por la tarifa vigente (0,24 €/km, sujeta a cambios), 
+  acorde a la legislación vigente.
 end note
 
 note as RN02
