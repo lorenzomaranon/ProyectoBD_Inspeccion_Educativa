@@ -19,7 +19,9 @@ DROP TRIGGER IF EXISTS trVisitasSolapamientoUpd;
 DROP TRIGGER IF EXISTS trVisitasSolapamientoIns;
 DROP PROCEDURE IF EXISTS comprobarSolapamiento;
 
-DROP TRIGGER IF EXISTS trVisitasEstadoDesplazamiento;
+DROP TRIGGER IF EXISTS trVisitasEstado;
+DROP TRIGGER IF EXISTS trInformesVisitaFinalizadaIns;
+DROP TRIGGER IF EXISTS trInformesVisitaFinalizadaUpd;
 DROP TRIGGER IF EXISTS trDesplazamientosIns;
 DROP TRIGGER IF EXISTS trDesplazamientosUpd;
 DROP TRIGGER IF EXISTS trDesplazamientosAlmuerzo;

@@ -220,7 +220,7 @@ end note
 
 note as RN07
   RN-07: El sistema debe evitar que una visita finalizada
-  vuelva a estar pendiente.
+  cambie de estado.
 end note
 
 note as RN08

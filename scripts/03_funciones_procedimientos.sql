@@ -1,19 +1,13 @@
 USE inspeccion_educativa;
 
 -- =====================================================================
--- Regla R-09: no se solapan las actividades (Visitas y Tareas) de un
+-- Regla R-05: no se solapan las actividades (Visitas y Tareas) de un
 -- mismo inspector responsable en la misma fecha.
--- Si una actividad no tiene HoraFin, se entiende que termina cuando
--- empieza la siguiente: se trata como un punto (su HoraInicio).
---
--- Dos actividades A y B entran en conflicto si:
---   * empiezan a la misma hora, o
---   * A.HoraInicio < fin(B) y B.HoraInicio < fin(A),
---     donde fin(X) = COALESCE(X.HoraFin, X.HoraInicio).
---
--- Si Responsable o Fecha son NULL no se comprueba nada.
--- Nota: DELIMITER es un comando del cliente (mysql, HeidiSQL, DBeaver);
--- si tu cliente no lo admite, el script fallara aqui.
+-- Junta visitas y tareas del mismo inspector y día, y da error si alguna empieza 
+-- a la misma hora o se cruza con el intervalo. Si no tiene HoraFin, se trata como 
+-- un instante (solo su HoraInicio). Que una acabe justo cuando empieza la otra no 
+-- cuenta como solape. En un UPDATE se excluye la propia fila.
+-- Las visitas Rechazadas no ocupan la agenda, asi que no cuentan.
 -- =====================================================================
 
 DELIMITER //
@@ -36,6 +30,7 @@ BEGIN
                 SELECT 'V' AS tipo, oid_Visita AS id, HoraInicio, HoraFin
                 FROM Visitas
                 WHERE Responsable = pResponsable AND Fecha = pFecha
+                  AND Estado <> 'Rechazada'
                 UNION ALL
                 SELECT 'T', oid_Tarea, HoraInicio, HoraFin
                 FROM Tareas
@@ -50,7 +45,7 @@ BEGIN
               )
         ) THEN
             SIGNAL SQLSTATE '45000'
-                SET MESSAGE_TEXT = 'R-09: la actividad se solapa con otra del mismo inspector responsable';
+                SET MESSAGE_TEXT = 'R-05: la actividad se solapa con otra del mismo inspector responsable';
         END IF;
     END IF;
 END//

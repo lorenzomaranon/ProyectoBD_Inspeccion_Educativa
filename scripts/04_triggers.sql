@@ -38,14 +38,36 @@ BEGIN
     CALL comprobarDesplazamiento(NEW.oid_Visita, NEW.HoraLlegadaDomicilio);
 END//
 
--- R-01 (parte Visita): una visita con desplazamiento no puede dejar de estar Finalizada.
-CREATE TRIGGER trVisitasEstadoDesplazamiento BEFORE UPDATE ON Visitas
+-- RN-07: una visita Finalizada ya no puede cambiar de estado (si hay que volver
+-- al centro, se programa una visita nueva). Cubre tambien que una visita con
+-- informe o desplazamiento siga Finalizada.
+CREATE TRIGGER trVisitasEstado BEFORE UPDATE ON Visitas
 FOR EACH ROW
 BEGIN
-    IF NEW.Estado <> 'Finalizada'
-       AND EXISTS (SELECT 1 FROM Desplazamientos WHERE oid_Visita = OLD.oid_Visita) THEN
+    IF OLD.Estado = 'Finalizada' AND NEW.Estado <> OLD.Estado THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'R-01: la visita tiene desplazamiento, debe seguir Finalizada';
+            SET MESSAGE_TEXT = 'RN-07: una visita finalizada no puede cambiar de estado';
+    END IF;
+END//
+
+-- Un informe solo puede existir sobre una visita Finalizada.
+CREATE TRIGGER trInformesVisitaFinalizadaIns BEFORE INSERT ON Informes
+FOR EACH ROW
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM Visitas
+                    WHERE oid_Visita = NEW.oid_Visita AND Estado = 'Finalizada') THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'El informe solo puede asociarse a una visita Finalizada';
+    END IF;
+END//
+
+CREATE TRIGGER trInformesVisitaFinalizadaUpd BEFORE UPDATE ON Informes
+FOR EACH ROW
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM Visitas
+                    WHERE oid_Visita = NEW.oid_Visita AND Estado = 'Finalizada') THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'El informe solo puede asociarse a una visita Finalizada';
     END IF;
 END//
 
