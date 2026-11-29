@@ -19,22 +19,22 @@ INSERT INTO Zonas (Codigo, Nombre) VALUES
 
 -- Prioridad calculada con RN-03 a partir de las anotaciones, citas e informes de este script (baja si no hay ninguno)
 INSERT INTO CentrosEducativos (Identificacion, Nombre, Zona, Ubicacion, Prioridad, KmDesdeCadiz) VALUES
-    (11001762, 'IES Columela', 1, 'C/ Barcelona, 2, 11006 Cádiz', 'media', 3.0),
+    (11001762, 'IES Columela', 1, 'C/ Barcelona, 2, 11006 Cádiz', 'alta', 3.0),
     (11700287, 'IES La Caleta', 1, 'C/ Sagasta, 107, 11002 Cádiz', 'alta', 1.0),
     (11602988, 'CEIP Carlos III', 1, 'Paseo Carlos III, s/n, 11003 Cádiz', 'baja', 1.0),
     (11001178, 'CEIP Campo del Sur', 1, 'C/ Concepción Arenal, s/n, 11006 Cádiz', 'baja', 2.0),
     (11001154, 'CEIP Cortadura', 1, 'Avda. Vía Augusta Julia, 3, 11011 Cádiz', 'media', 3.0),
     (11001828, 'IES Rafael Alberti', 1, 'C/ Amiel, s/n, 11012 Cádiz', 'baja', 2.5),
     (11004568, 'CEIP Castillo de Doña Blanca', 1, 'Plaza Artesanía, s/n, 11500 El Puerto de Santa María', 'alta', 19.9),
-    (11006531, 'CEIP Costa Oeste', 1, 'C/ Mar de Groenlandia, s/n, 11500 El Puerto de Santa María', 'media', 19.9),
+    (11006531, 'CEIP Costa Oeste', 1, 'C/ Mar de Groenlandia, s/n, 11500 El Puerto de Santa María', 'alta', 19.9),
     (11700721, 'IES Blas Infante', 2, 'Bda. Blas Infante, s/n, 11100 San Fernando', 'media', 15.3),
     (11005135, 'CEIP Almirante Laulhé', 2, 'C/ General García de la Herrán, 24, 11100 San Fernando', 'media', 15.3),
     (11006905, 'CEIP Los Bateles', 2, 'Avda. de la Playa, s/n, 11140 Conil de la Frontera', 'media', 44.2),
     (11008461, 'IES La Atalaya', 2, 'C/ Atalaya, s/n, 11140 Conil de la Frontera', 'baja', 44.2),
-    (11003205, 'IES Padre Luis Coloma', 3, 'Avda. Álvaro Domecq, 10, 11405 Jerez de la Frontera', 'urgente', 31.0),
+    (11003205, 'IES Padre Luis Coloma', 3, 'Avda. Álvaro Domecq, 10, 11405 Jerez de la Frontera', 'alta', 31.0),
     (11002523, 'CEIP Al Ándalus', 3, 'Plaza Cristo de la Expiración, s/n, 11401 Jerez de la Frontera', 'baja', 31.0),
     (11003059, 'CEIP Andrés de Ribera', 3, 'C/ California, s/n, 11407 Jerez de la Frontera', 'alta', 31.0),
-    (11701115, 'IES San Telmo', 3, 'Bda. San Telmo, s/n, 11408 Jerez de la Frontera', 'baja', 31.0),
+    (11701115, 'IES San Telmo', 3, 'Bda. San Telmo, s/n, 11408 Jerez de la Frontera', 'media', 31.0),
     (11005639, 'IES Doñana', 4, 'Avda. de Huelva, s/n, 11540 Sanlúcar de Barrameda', 'alta', 50.3),
     (11700196, 'IES Cristóbal Colón', 4, 'Avda. de la Rondeña, s/n, 11540 Sanlúcar de Barrameda', 'baja', 50.3),
     (11005500, 'CEIP Albaicín', 4, 'C/ Gitanos, s/n, 11540 Sanlúcar de Barrameda', 'baja', 50.3),
@@ -293,7 +293,9 @@ INSERT INTO TutoresLegales (oid_Persona) VALUES
     (63),
     (64),
     (65),
-    (66);
+    (66),
+    (13),
+    (20);
 
 INSERT INTO Tutelas (Tutor, Alumno, Parentesco) VALUES
     (5, 8, 'Madre'),
@@ -331,7 +333,10 @@ INSERT INTO Tutelas (Tutor, Alumno, Parentesco) VALUES
     (64, 88, 'Padre'),
     (57, 88, 'Madre'),
     (65, 89, 'Padre'),
-    (66, 90, 'Padre');
+    (66, 90, 'Padre'),
+    (13, 76, 'Padre'),
+    (62, 67, 'otroTutor'),
+    (20, 85, 'Padre');
 
 -- Las citas concertadas las atiende un inspector de la zona del centro del alumno
 INSERT INTO Citas (Num_solicitud, Fecha, Hora, Titulo, TextoSolicitud, Estado, Prioridad, Procedencia, Tutor, Alumno, Inspector) VALUES
@@ -356,7 +361,11 @@ INSERT INTO Citas (Num_solicitud, Fecha, Hora, Titulo, TextoSolicitud, Estado, P
     (119, '2026-12-16', '09:30', 'Ratio de alumnos', 'El grupo de mi hijo supera los 30 alumnos y solicito que se revise la ratio.', 'Concertada', 'baja', 'Portal_Citas', 57, 76, 3),
     (120, NULL, NULL, 'Libros de texto', 'Quiero conocer el programa de gratuidad de libros de texto y cómo solicitarlo.', 'Rechazada', NULL, 'Portal_Citas', 65, 77, NULL),
     (121, NULL, NULL, 'Tutoría con el orientador', 'Pido una reunión con el orientador por la desmotivación de mi hijo.', 'PendienteDeRevision', NULL, 'Llamada', 66, 78, NULL),
-    (122, '2026-12-18', '10:00', 'Atención al alumnado con altas capacidades', 'Solicito la evaluación de mi hija para valorar medidas de atención a altas capacidades.', 'Concertada', 'alta', 'Portal_Citas', 55, 79, 13);
+    (122, '2026-12-18', '10:00', 'Atención al alumnado con altas capacidades', 'Solicito la evaluación de mi hija para valorar medidas de atención a altas capacidades.', 'Concertada', 'alta', 'Portal_Citas', 55, 79, 13),
+    (123, NULL, NULL, 'Cambio de turno de comedor', 'Pido cambiar el turno de comedor de mi hijo por motivos laborales.', 'Rechazada', NULL, 'Llamada', 57, 69, NULL),
+    (124, '2026-12-21', '10:00', 'Seguimiento de mi hija', 'Solicito una reunión de seguimiento tras la medida de apoyo que se acordó el curso pasado.', 'Concertada', 'media', 'Portal_Citas', 64, 88, 17),
+    (125, NULL, NULL, 'Duda sobre la matrícula', 'Quiero saber si puedo matricular a mi hijo en otro centro de la zona.', 'PendienteDeRevision', NULL, 'Portal_Citas', 65, 89, NULL),
+    (126, '2026-12-22', '15:30', 'Reunión fuera del horario lectivo', 'Solo puedo asistir por la tarde; solicito una reunión sobre la evaluación de mi hija.', 'Concertada', 'media', 'Portal_Citas', 56, 80, 12);
 
 INSERT INTO DocumentosCita (Num_solicitud, DocumentacionAdjunta) VALUES
     (101, 'informe_orientacion.pdf'),
@@ -377,7 +386,15 @@ INSERT INTO DocumentosCita (Num_solicitud, DocumentacionAdjunta) VALUES
     (117, 'informe_psicopedagogico.pdf'),
     (119, 'certificado_empadronamiento.pdf'),
     (121, 'informe_orientacion.pdf'),
-    (121, 'partes_asistencia.pdf');
+    (121, 'partes_asistencia.pdf'),
+    (123, 'solicitud.pdf'),
+    (125, 'boletin_notas.pdf'),
+    (125, 'justificante_domicilio.pdf'),
+    (126, 'reclamacion.pdf'),
+    (122, 'informe_psicopedagogico.pdf'),
+    (122, 'dictamen_escolarizacion.pdf'),
+    (122, 'solicitud.pdf'),
+    (126, 'justificante_horario_laboral.pdf');
 
 INSERT INTO Anotaciones (oid_Anotacion, Fecha, Titulo, Descripcion, Prioridad, Inspector, Centro) VALUES
     (1, '2026-11-10', 'Revisión de aulas', 'Varias aulas de la planta baja tienen humedades en las paredes.', 'media', 1, 11001762),
@@ -386,7 +403,7 @@ INSERT INTO Anotaciones (oid_Anotacion, Fecha, Titulo, Descripcion, Prioridad, I
     (4, '2026-11-13', 'Plan de convivencia', 'El centro está actualizando su plan de convivencia; sin incidencias graves.', 'baja', 4, 11700721),
     (5, '2026-11-16', 'Obras en el gimnasio', 'El gimnasio está cerrado por obras y las clases de Educación Física se dan en el patio.', 'alta', 1, 11700287),
     (6, '2026-11-17', 'Ratio elevada en 1.º ESO', 'Los grupos de 1.º ESO superan la ratio máxima establecida.', 'alta', 16, 11000711),
-    (7, '2026-11-18', 'Conflicto entre familias', 'Se ha informado verbalmente de un conflicto entre familias en el recreo.', 'media', 1, 11006531),
+    (7, '2026-11-18', 'Conflicto entre familias', 'Se ha informado verbalmente de un conflicto entre familias en el recreo.', 'alta', 1, 11006531),
     (8, '2026-11-19', 'Retraso del transporte', 'El transporte escolar llega con retraso de más de 20 minutos de forma habitual.', 'media', 16, 11007545),
     (9, '2026-11-10', 'Vacante sin cubrir', 'Hay una vacante de Matemáticas sin cubrir desde hace tres semanas.', 'alta', 14, 11005639),
     (10, '2026-11-11', 'Buen clima de centro', 'Visita informal: buen clima de convivencia y alta participación de las familias.', 'baja', 2, 11602988),
@@ -395,11 +412,15 @@ INSERT INTO Anotaciones (oid_Anotacion, Fecha, Titulo, Descripcion, Prioridad, I
     (13, '2026-11-16', 'Incidencia con la calefacción', 'La calefacción lleva averiada desde noviembre y los alumnos están en clase con abrigo.', 'alta', 15, 11000630),
     (14, '2026-11-17', 'Protocolo de evacuación', 'El simulacro de evacuación no se ha realizado este curso.', 'media', 18, 11700184),
     (15, '2026-11-18', 'Alumnado nuevo sin escolarizar', 'Dos alumnos de nueva llegada no han sido escolarizados todavía.', 'urgente', 19, 11003874),
-    (16, '2026-11-19', 'Biblioteca cerrada', 'La biblioteca permanece cerrada por falta de personal de apoyo.', 'baja', 13, 11701115),
+    (16, '2026-11-19', 'Biblioteca cerrada', 'La biblioteca permanece cerrada por falta de personal de apoyo.', 'media', 13, 11701115),
     (17, '2026-11-10', 'Cambio de equipo directivo', 'Se comunica el cambio de la jefatura de estudios por baja médica.', 'baja', 14, 11700196),
-    (18, '2026-11-11', 'Plazas de comedor', 'La demanda de comedor supera las plazas disponibles.', 'media', 4, 11005135);
+    (18, '2026-11-11', 'Plazas de comedor', 'La demanda de comedor supera las plazas disponibles.', 'media', 4, 11005135),
+    (19, '2026-11-19', 'Mejora en la limpieza', 'Se observa una mejora notable en la limpieza de las instalaciones respecto al curso pasado.', 'baja', 1, 11700287),
+    (20, '2026-11-20', 'Incidente en el comedor', 'Una familia comunica un incidente con un alumno alérgico en el comedor.', 'alta', 2, 11006531),
+    (21, '2026-11-20', 'Acceso sin control al centro', 'La puerta del patio permanece abierta durante el horario lectivo sin vigilancia.', 'urgente', 1, 11001762),
+    (22, '2026-11-23', 'Seguimiento de la convivencia', 'El equipo directivo informa de una mejora en la convivencia tras las medidas adoptadas.', 'media', 13, 11002523);
 
--- oid_Visita lo asigna seqActividad: en una base recien creada son 1 a 16
+-- oid_Visita lo asigna seqActividad: en una base recien creada son 1 a 24
 INSERT INTO Visitas (Fecha, HoraInicio, HoraFin, Estado, Responsable, Jefe, Centro) VALUES
     ('2026-11-09', '09:00', '11:00', 'Finalizada', 2, 1, 11001762),
     ('2026-11-09', '12:00', '13:30', 'Finalizada', 2, 1, 11700287),
@@ -416,7 +437,15 @@ INSERT INTO Visitas (Fecha, HoraInicio, HoraFin, Estado, Responsable, Jefe, Cent
     ('2026-12-16', '09:30', '11:00', 'Pendiente', 13, 1, 11701115),
     ('2026-12-17', '10:00', '12:00', 'Rechazada', 18, 1, 11700184),
     ('2026-12-18', '09:00', '11:00', 'Pendiente', 4, 1, 11008461),
-    ('2026-11-18', '10:00', '12:00', 'Finalizada', 16, 1, 11007545);
+    ('2026-11-18', '10:00', '12:00', 'Finalizada', 16, 1, 11007545),
+    ('2026-11-19', '09:00', '10:30', 'Finalizada', 2, 1, 11006531),
+    ('2026-11-20', '09:00', '10:30', 'Finalizada', 12, 1, 11003059),
+    ('2026-11-20', '11:00', '12:30', 'Finalizada', 12, 1, 11701115),
+    ('2026-11-20', '13:00', '14:30', 'Finalizada', 12, 1, 11003205),
+    ('2026-11-23', '10:00', '11:30', 'Finalizada', 13, 1, 11002523),
+    (NULL, '09:00', NULL, 'Pendiente', 18, 1, 11700184),
+    ('2026-12-11', '10:00', '11:00', 'Rechazada', 14, 1, 11005500),
+    ('2026-12-01', '10:00', '11:30', 'Pendiente', 2, 1, 11001762);
 
 -- Un informe por visita finalizada
 INSERT INTO Informes (oid_Visita, Prioridad, Observacion) VALUES
@@ -429,16 +458,21 @@ INSERT INTO Informes (oid_Visita, Prioridad, Observacion) VALUES
     (7, 'alta', 'Falta una plaza de Matemáticas sin cubrir; se traslada a la delegación.'),
     (8, 'alta', 'Los grupos de 1.º ESO superan la ratio; se solicita un desdoble.'),
     (9, NULL, 'Visita de seguimiento; pendiente de valorar la escolarización de alumnado nuevo.'),
-    (16, 'media', 'El transporte escolar llega con retraso; se informa a la empresa adjudicataria.');
+    (16, 'media', 'El transporte escolar llega con retraso; se informa a la empresa adjudicataria.'),
+    (18, 'alta', 'Se detectan deficiencias en la señalización de las salidas de emergencia.'),
+    (20, 'media', 'Funcionamiento correcto; se recomienda reforzar la vigilancia del patio.'),
+    (21, 'baja', 'Centro sin incidencias; documentación en regla.');
 
--- oid_Tarea sigue la misma secuencia: 17 a 22
+-- oid_Tarea sigue la misma secuencia: 25 a 32
 INSERT INTO Tareas (Fecha, HoraInicio, HoraFin, Descripcion, Responsable, Jefe) VALUES
     ('2026-11-09', '16:00', '17:30', 'Redactar los informes de las visitas del día.', 2, 1),
     ('2026-11-11', '09:00', '10:00', 'Revisar la documentación del plan de absentismo del IES Padre Luis Coloma.', 12, 1),
     ('2026-12-01', '10:00', '12:00', 'Reunión del equipo de inspección de zona Cádiz II.', 3, 1),
     ('2026-12-02', '09:00', '11:00', 'Preparar la visita de seguimiento a los centros de la Sierra.', 15, 1),
     ('2026-12-03', '12:00', '13:00', 'Reunión con la delegación sobre los centros del Campo de Gibraltar.', 19, 1),
-    ('2026-11-18', '13:00', '14:00', 'Redactar el informe de la visita al IES Castillo de Matrera.', 16, 1);
+    ('2026-11-18', '13:00', '14:00', 'Redactar el informe de la visita al IES Castillo de Matrera.', 16, 1),
+    (NULL, '09:00', NULL, NULL, 14, 1),
+    ('2026-12-04', '10:00', '11:00', 'Revisión de la documentación de las anotaciones de la zona.', 13, 1);
 
 -- Origen, Destino y Km a NULL: primer desplazamiento del dia, sale de Cadiz
 INSERT INTO Desplazamientos (oid_Visita, HoraSalida, HoraLlegadaDomicilio, Origen, Destino, Km) VALUES
@@ -451,7 +485,11 @@ INSERT INTO Desplazamientos (oid_Visita, HoraSalida, HoraLlegadaDomicilio, Orige
     (7, '07:45', '12:50', NULL, NULL, NULL),
     (8, '08:15', '13:10', NULL, NULL, NULL),
     (9, '08:30', '15:20', NULL, NULL, NULL),
-    (16, '08:30', '14:20', NULL, NULL, NULL);
+    (16, '08:30', '14:20', NULL, NULL, NULL),
+    (17, '08:15', '12:40', NULL, NULL, NULL),
+    (18, '08:15', NULL, NULL, NULL, NULL),
+    (19, '10:45', NULL, 'CEIP Andrés de Ribera', 'IES San Telmo', 3.5),
+    (20, '12:45', '15:25', 'IES San Telmo', 'IES Padre Luis Coloma', 2.8);
 
 -- Almuerzo es verdadero si la llegada al domicilio es posterior a las 15:00 (RN-02)
 INSERT INTO Dietas (oid_Visita, Almuerzo) VALUES
@@ -464,27 +502,34 @@ INSERT INTO Dietas (oid_Visita, Almuerzo) VALUES
     (7, FALSE),
     (8, FALSE),
     (9, TRUE),
-    (16, FALSE);
+    (16, FALSE),
+    (17, FALSE),
+    (18, FALSE),
+    (19, FALSE),
+    (20, TRUE);
 
 INSERT INTO Cursos (Nombre, DiasTotales, TarifaKm, PlusAlmuerzo) VALUES
+    ('2024-25', 6, 0.22, 18.0),
     ('2025-26', 6, 0.24, 20.0),
     ('2026-27', 6, 0.24, 20.0);
 
 INSERT INTO DiasAsuntosPersonales (oid_DAP, Inspector, Curso, DiasSolicitados) VALUES
     (1, 1, '2026-27', 2),
     (2, 1, '2025-26', 5),
-    (3, 2, '2026-27', 4),
-    (4, 2, '2025-26', 4),
-    (5, 3, '2026-27', 6),
-    (6, 3, '2025-26', 3),
-    (7, 4, '2026-27', 1),
-    (8, 12, '2026-27', 3),
-    (9, 12, '2025-26', 5),
-    (10, 13, '2026-27', 5),
-    (11, 14, '2026-27', 0),
-    (12, 15, '2026-27', 2),
-    (13, 15, '2025-26', 6),
-    (14, 16, '2026-27', 4),
-    (15, 17, '2026-27', 6),
-    (16, 18, '2026-27', 1),
-    (17, 19, '2026-27', 3);
+    (3, 1, '2024-25', 4),
+    (4, 2, '2026-27', 4),
+    (5, 2, '2025-26', 4),
+    (6, 3, '2026-27', 6),
+    (7, 3, '2025-26', 3),
+    (8, 4, '2026-27', 1),
+    (9, 12, '2026-27', 3),
+    (10, 12, '2025-26', 5),
+    (11, 12, '2024-25', 4),
+    (12, 13, '2026-27', 5),
+    (13, 14, '2026-27', 0),
+    (14, 15, '2026-27', 2),
+    (15, 15, '2025-26', 6),
+    (16, 16, '2026-27', 4),
+    (17, 17, '2026-27', 6),
+    (18, 18, '2026-27', 1),
+    (19, 19, '2026-27', 3);
