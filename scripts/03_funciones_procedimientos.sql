@@ -127,7 +127,7 @@ DELIMITER //
 CREATE OR REPLACE PROCEDURE comprobarCitaFechaPasada(IN pDate DATE, IN pTime TIME)
 BEGIN   
     IF TIMESTAMP(pDate , pTime) < NOW() THEN 
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El sistema debe evitar que se asigne a una cita una fecha y hora anterior a la actual.';
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RN-04: no se puede concertar una cita anterior a la fecha y hora actuales';
     END IF;
 END //
 DELIMITER ;
