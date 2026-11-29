@@ -11,7 +11,7 @@ END//
 CREATE TRIGGER trVisitasSolapamientoUpd BEFORE UPDATE ON Visitas
 FOR EACH ROW
 BEGIN
-    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, NEW.oid_Visita, NULL);
+    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, OLD.oid_Visita, NULL);
 END//
 
 CREATE TRIGGER trTareasSolapamientoIns BEFORE INSERT ON Tareas
@@ -23,7 +23,7 @@ END//
 CREATE TRIGGER trTareasSolapamientoUpd BEFORE UPDATE ON Tareas
 FOR EACH ROW
 BEGIN
-    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, NULL, NEW.oid_Tarea);
+    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, NULL, OLD.oid_Tarea);
 END//
 
 CREATE TRIGGER trDesplazamientosIns BEFORE INSERT ON Desplazamientos
