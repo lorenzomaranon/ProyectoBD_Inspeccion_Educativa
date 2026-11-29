@@ -136,9 +136,7 @@ CREATE OR REPLACE TRIGGER trCitasTutelasIns
 BEFORE INSERT ON Citas
 FOR EACH ROW
 BEGIN
-    IF NOT EXISTS(SELECT 1 FROM Tutelas WHERE Tutor = NEW.Tutor and Alumno = NEW.Alumno) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RN-09: solo un tutor legal del alumno puede solicitar la cita';
-    END IF;
+    CALL comprobarTutorAlumno(NEW.Tutor, NEW.Alumno);
 END //
 
 DELIMITER ;
@@ -151,11 +149,34 @@ BEFORE UPDATE ON Citas
 FOR EACH ROW
 BEGIN -- 2 filtros:
     -- Ha habido alguna modificacion de tutor o alumno? sino no se hace nada.
-    IF NOT (NEW.Tutor = OLD.Tutor AND NEW.Alumno = OLD.Alumno) THEN
-        -- existe esa tutela?
-        IF NOT EXISTS(SELECT 1 FROM Tutelas WHERE Tutor = NEW.Tutor and Alumno = NEW.Alumno) THEN
-            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RN-09: solo un tutor legal del alumno puede solicitar la cita';
-        END IF;
+    IF NOT (NEW.Tutor <=> OLD.Tutor AND NEW.Alumno <=> OLD.Alumno) THEN
+        -- existe esa tutela? -> lo comprueba el procedimiento:
+        CALL comprobarTutorAlumno(NEW.Tutor, NEW.Alumno);
+    END IF;
+END //
+
+DELIMITER ;
+
+-- RN-04: El sistema debe evitar que se asigne a una cita una fecha anterior a la actual.
+DELIMITER //
+CREATE OR REPLACE TRIGGER trCitasFechasIns
+BEFORE INSERT ON Citas
+FOR EACH ROW
+BEGIN   
+    CALL comprobarCitaFechaPasada(NEW.Fecha, NEW.Hora);
+END //
+
+DELIMITER ;
+
+-- Otro para el UPDATE (RN-04): solo comprueba si cambia la 'Fecha' o la 'Hora':
+DELIMITER //
+CREATE OR REPLACE TRIGGER trCitasFechasUpd
+BEFORE UPDATE ON Citas
+FOR EACH ROW
+BEGIN   
+    -- Comprobamos si la fecha u hora han sido modificadas:
+    IF NOT (NEW.Fecha <=> OLD.Fecha AND NEW.Hora <=> OLD.Hora) THEN
+        CALL comprobarCitaFechaPasada(NEW.Fecha, NEW.Hora);
     END IF;
 END //
 

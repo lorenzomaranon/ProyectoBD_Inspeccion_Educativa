@@ -111,3 +111,23 @@ BEGIN
 END//
 
 DELIMITER ;
+
+-- RN-09: solo un tutor legal del alumno puede solicitar la cita.
+DELIMITER //
+CREATE OR REPLACE PROCEDURE comprobarTutorAlumno(IN pTutor INT, IN pAlumno INT)
+BEGIN
+IF NOT EXISTS(SELECT 1 FROM Tutelas WHERE Tutor = pTutor and Alumno = pAlumno) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RN-09: solo un tutor legal del alumno puede solicitar la cita';
+    END IF;
+END//
+DELIMITER ;
+
+-- RN-04: El sistema debe evitar que se asigne a una cita una fecha anterior a la actual.
+DELIMITER //
+CREATE OR REPLACE PROCEDURE comprobarCitaFechaPasada(IN pDate DATE, IN pTime TIME)
+BEGIN   
+    IF TIMESTAMP(pDate , pTime) < NOW() THEN 
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'El sistema debe evitar que se asigne a una cita una fecha y hora anterior a la actual.';
+    END IF;
+END //
+DELIMITER ;
