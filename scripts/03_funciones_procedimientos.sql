@@ -119,7 +119,7 @@ BEGIN
          WHERE oid_Persona = pJefe AND esJefe = TRUE
     ) THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'El Jefe asignado no es jefe de inspeccion';
+            SET MESSAGE_TEXT = 'RN-08: el Jefe asignado no es jefe de inspeccion';
     END IF;
 END//
 
