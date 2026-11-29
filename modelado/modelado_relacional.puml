@@ -60,7 +60,7 @@ entity Visitas {
 entity Informes {
     oid_Visita : int <<PK>> <<FK>> -> Visitas
     --
-    Prioridad : e_Priorida 
+    Prioridad : e_Prioridad
     Observacion : text
 }
 
