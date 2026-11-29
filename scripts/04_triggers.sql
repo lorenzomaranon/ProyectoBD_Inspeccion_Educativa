@@ -141,7 +141,7 @@ END//
 
 DELIMITER ;
 
--- RN-10: El sistema debe evitar que un tutor pida cita sobre un alumno del que no es tutor legal.
+-- RN-09: El sistema debe evitar que un tutor pida cita sobre un alumno del que no es tutor legal.
 DELIMITER //
 
 CREATE OR REPLACE TRIGGER trCitasTutelasIns

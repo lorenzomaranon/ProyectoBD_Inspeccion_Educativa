@@ -101,8 +101,9 @@ CONSTRAINT ch_estado_cita_concertada CHECK (Estado <> 'Concertada' OR (Fecha IS 
 -- si es rechazada no tiene inspector:
 CONSTRAINT ch_estado_cita_rechazada CHECK (Estado <> 'Rechazada' OR Inspector IS NULL),
 -- si esta PendienteDeRevision no puede tener niguno de los 3 datos:
-CONSTRAINT ch_estado_cita_pendiente CHECK (Estado <> 'PendienteDeRevision' OR (Fecha IS NULL AND Hora IS NULL and Inspector IS NULL)));
-
+CONSTRAINT ch_estado_cita_pendiente CHECK (Estado <> 'PendienteDeRevision' OR (Fecha IS NULL AND Hora IS NULL and Inspector IS NULL));
+-- RN-14: si la cita no está concertada, no tiene prioridad:
+CONSTRAINT ch_citas_prioridad check (Estado = 'Concertada' OR Prioridad IS NULL));
 
 CREATE TABLE DocumentosCita
 (	Num_solicitud INT,
