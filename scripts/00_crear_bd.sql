@@ -10,9 +10,6 @@ DROP TRIGGER IF EXISTS trVisitasJefeUpd;
 DROP TRIGGER IF EXISTS trTareasJefeIns;
 DROP TRIGGER IF EXISTS trTareasJefeUpd;
 DROP PROCEDURE IF EXISTS comprobarJefe;
-DROP TRIGGER IF EXISTS trInspectoresUnJefeIns;
-DROP TRIGGER IF EXISTS trInspectoresUnJefeUpd;
-DROP PROCEDURE IF EXISTS comprobarUnJefe;
 DROP TRIGGER IF EXISTS trProfesoresResponsableIns;
 DROP TRIGGER IF EXISTS trProfesoresResponsableUpd;
 
