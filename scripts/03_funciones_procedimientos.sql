@@ -84,12 +84,12 @@ BEGIN
     END IF;
 END//
 
--- R-10: DiasRestantes = DiasTotales - DiasSolicitados >= 0
+-- RN-11: El sistema debe evitar que un inspector solicite más días de asuntos personales de los que le corresponden.
 CREATE PROCEDURE comprobarDiasSolicitados(IN pCurso VARCHAR(7), IN pDias INT)
 BEGIN
     IF pDias > (SELECT DiasTotales FROM Cursos WHERE Nombre = pCurso) THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'R-10: DiasSolicitados supera los DiasTotales del curso';
+            SET MESSAGE_TEXT = 'RN-11: DiasSolicitados supera los DiasTotales del curso';
     END IF;
 END//
 

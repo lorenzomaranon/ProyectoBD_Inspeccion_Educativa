@@ -117,7 +117,7 @@ BEGIN
     IF EXISTS (SELECT 1 FROM DiasAsuntosPersonales
                 WHERE Curso = OLD.Nombre AND DiasSolicitados > NEW.DiasTotales) THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'R-10: hay inspectores con mas dias solicitados que los nuevos DiasTotales';
+            SET MESSAGE_TEXT = 'RN-11: hay inspectores con mas dias solicitados que los nuevos DiasTotales';
     END IF;
 END//
 
