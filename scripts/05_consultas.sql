@@ -210,3 +210,124 @@ JOIN Personas p ON p.oid_Persona = v.Responsable
 LEFT JOIN Desplazamientos d ON d.oid_Visita = v.oid_Visita -- LEFT para quedarnos con las que no tienen desplazamiento
 WHERE v.Estado = 'Finalizada' AND d.oid_Visita IS NULL
 ORDER BY v.Fecha;
+
+-- Consultas sobre Persona, Inspector, Alumno, Profesor, TutorLegal y Tutela:
+
+-- 1. Inspectores de cada zona.
+--      Mostrar: nombre de la zona, nombre, apellidos y DNI del inspector y
+--        si es inspector jefe.
+--      Orden: por zona y, dentro de cada zona, por apellidos.
+
+SELECT Z.Nombre AS Zona, P.Nombre, P.Apellidos, P.DNI, I.esJefe
+  FROM Inspectores I
+  JOIN Personas P ON P.oid_Persona = I.oid_Persona
+  JOIN Zonas Z ON Z.Codigo = I.Zona
+ ORDER BY Z.Nombre, P.Apellidos;
+
+-- 2. Profesor responsable de cada centro.
+--      Mostrar: nombre del centro y nombre y apellidos de su profesor
+--        responsable.
+--      Condiciones: aparecen todos los centros; si un centro no tiene
+--        responsable, sus columnas salen a NULL.
+--      Orden: por nombre del centro.
+
+SELECT C.Nombre AS Centro, P.Nombre, P.Apellidos
+  FROM CentrosEducativos C
+  LEFT JOIN Profesores PR ON PR.CentroResponsable = C.Identificacion
+  LEFT JOIN Personas P ON P.oid_Persona = PR.oid_Persona  -- LEFT para no perder los centros sin responsable
+ ORDER BY C.Nombre;
+
+-- 3. Tutores legales de cada alumno.
+--      Mostrar: nombre y apellidos del alumno, nombre de su centro, nombre y
+--        apellidos del tutor y parentesco.
+--      Orden: por apellidos del alumno y después por apellidos del tutor.
+
+SELECT P.Nombre, P.Apellidos, C.Nombre AS Centro,
+       PT.Nombre AS NombreTutor, PT.Apellidos AS ApellidosTutor, T.Parentesco
+  FROM Tutelas T
+  JOIN Personas P ON P.oid_Persona = T.Alumno        -- datos del alumno
+  JOIN Personas PT ON PT.oid_Persona = T.Tutor       -- datos del tutor (Personas aparece dos veces)
+  JOIN Alumnos A ON A.oid_Persona = T.Alumno
+  JOIN CentrosEducativos C ON C.Identificacion = A.Centro
+ ORDER BY P.Apellidos, PT.Apellidos;
+
+-- 4. Número de asignaturas de cada profesor.
+--      Mostrar: nombre y apellidos del profesor, nombre de su centro y
+--        cuántas asignaturas imparte.
+--      Orden: de más asignaturas a menos.
+
+SELECT P.Nombre, P.Apellidos, C.Nombre AS Centro, COUNT(*) AS NumAsignaturas
+  FROM Personas P
+  JOIN Profesores PR ON P.oid_Persona = PR.oid_PersonaCentrosEducativos
+  JOIN CentrosEducativos C ON PR.Centro = C.Identificacion
+  JOIN AsignaturasProfesor AP ON AP.oid_Persona = PR.oid_Persona
+ GROUP BY PR.oid_Persona, P.Nombre, P.Apellidos, C.Nombre
+ ORDER BY NumAsignaturas DESC;
+
+-- 5. Número de alumnos de cada centro.
+--      Mostrar: nombre del centro y número de alumnos.
+--      Condiciones: aparecen todos los centros, también los que tienen 0.
+--      Orden: de más a menos alumnos.
+
+SELECT C.Nombre AS Centro, COUNT(A.oid_Persona) AS NumAlumnos
+  FROM CentrosEducativos C
+  LEFT JOIN Alumnos A ON A.Centro = C.Identificacion   -- COUNT de una columna no cuenta los NULL: sin alumnos da 0
+ GROUP BY C.Identificacion, C.Nombre
+ ORDER BY NumAlumnos DESC;
+
+-- 6. Tutores legales con más de un alumno a su cargo.
+--      Mostrar: nombre y apellidos del tutor y número de alumnos que tutela.
+--      Condiciones: más de un alumno.
+--      Orden: de más a menos alumnos.
+
+SELECT P.Nombre, P.Apellidos, COUNT(*) AS NumAlumnos
+  FROM Tutelas T
+  JOIN Personas P ON P.oid_Persona = T.Tutor
+ GROUP BY T.Tutor, P.Nombre, P.Apellidos
+HAVING COUNT(*) > 1
+ ORDER BY NumAlumnos DESC;
+
+-- 7. Alumnos sin ningún tutor legal registrado.
+--      Mostrar: nombre y apellidos del alumno.
+--      Condiciones: el alumno no aparece en Tutelas.
+
+SELECT P.Nombre, P.Apellidos
+  FROM Alumnos A
+  JOIN Personas P ON P.oid_Persona = A.oid_Persona
+ WHERE A.oid_Persona NOT IN (SELECT Alumno FROM Tutelas);
+
+-- 8. Profesores que también son tutores legales.
+--      Mostrar: nombre, apellidos y DNI.
+--      Condiciones: la persona está a la vez en Profesores y en TutoresLegales.
+--      Orden: por apellidos.
+
+SELECT P.Nombre, P.Apellidos, P.DNI
+  FROM Profesores PR
+  JOIN TutoresLegales TL ON TL.oid_Persona = PR.oid_Persona   -- la misma persona en las dos tablas
+  JOIN Personas P ON P.oid_Persona = PR.oid_Persona
+ ORDER BY P.Apellidos;
+
+-- 9. Profesores de los centros de una zona.
+--      Mostrar: nombre y apellidos del profesor y nombre del centro.
+--      Condiciones: el centro es de la zona con código 1.
+--      Orden: por centro y por apellidos.
+
+SELECT P.Nombre, P.Apellidos, C.Nombre AS Centro
+  FROM Profesores PR
+  JOIN Personas P ON P.oid_Persona = PR.oid_Persona
+  JOIN CentrosEducativos C ON C.Identificacion = PR.Centro
+ WHERE C.Zona = 1
+ ORDER BY C.Nombre, P.Apellidos;
+
+-- 10. Inspectores que no tienen ninguna visita asignada.
+--      Mostrar: nombre y apellidos del inspector y nombre de su zona.
+--      Condiciones: no aparece como Responsable en ninguna visita.
+--      Orden: por zona y por apellidos.
+
+SELECT P.Nombre, P.Apellidos, Z.Nombre AS Zona
+  FROM Inspectores I
+  JOIN Personas P ON P.oid_Persona = I.oid_Persona
+  JOIN Zonas Z ON Z.Codigo = I.Zona
+  LEFT JOIN Visitas V ON V.Responsable = I.oid_Persona   -- LEFT: si no tiene visitas, V sale a NULL
+ WHERE V.oid_Visita IS NULL
+ ORDER BY Z.Nombre, P.Apellidos;
