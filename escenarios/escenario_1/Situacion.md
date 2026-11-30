@@ -20,7 +20,7 @@ El diagrama muestra el estado final esperado en un caso real.
 
 ## 4. Qué ocurre en la base de datos
 
-Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.0.2: **20 de 21 pasos se comportan como se esperaba** (solo falla el 1.21).
+Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.1: **los 21 pasos se comportan como se esperaba**.
 
 `Desplazamientos` ya no tiene la columna `Destino`, igual que el modelo conceptual y el relacional (el destino es el centro de la visita). El CHECK `ch_desplazamientos_tramo` solo exige que `Origen` y `Km` vayan juntos: ambos NULL en el primer desplazamiento del día, o los dos rellenos (con `Km >= 0`) en un tramo entre centros.
 
@@ -46,7 +46,7 @@ Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.0.2: **20 de 
 | 1.18 | Sistema | Comprueba el plus de almuerzo (comprobación) | 16:00 es posterior a las 15:00 | RN-02 | OK |
 | 1.19 | Lucía | Rellena el informe de la segunda visita (debe aceptarse) | `Informes` (`i2`), prioridad alta | RI-17 | OK |
 | 1.20 | Carmen | Consulta el importe del día (comprobación) | (15 + 9) km x 0,24 + 20 = 25,76 euros, calculado con la función `fImporteDieta` | RN-01, RC-01 | OK |
-| 1.21 | Sistema | Actualiza la prioridad del CEIP Las Salinas (comprobación) | Su único informe es alto: debería pasar de baja a alta. No existen la función `fPrioridadCentro` ni los triggers que cita la memoria | RN-03, RC-17 | **FALLA** (obtenido: baja) |
+| 1.21 | Sistema | Actualiza la prioridad del CEIP Las Salinas (comprobación) | Su único informe es alto: pasa de baja a alta (`fPrioridadCentro` y los disparadores de RN-03) | RN-03, RC-17 | OK |
 
 ## 5. Problemas detectados en un caso real
 

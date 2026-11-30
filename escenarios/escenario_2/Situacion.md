@@ -20,7 +20,7 @@ El diagrama muestra el estado final esperado en un caso real.
 
 ## 4. Qué ocurre en la base de datos
 
-Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.0.2: **24 de 27 pasos se comportan como se esperaba**.
+Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.1: **25 de 27 pasos se comportan como se esperaba**.
 
 El script fija la fecha actual en el 30-11-2026 con `SET timestamp`, de modo que RN-04 da el mismo resultado se ejecute el día que se ejecute. Al terminar la restaura con `SET timestamp = DEFAULT`.
 
@@ -46,7 +46,7 @@ El script fija la fecha actual en el 30-11-2026 con `SET timestamp`, de modo que
 | 2.18 | Sistema | Comprueba el plus tras la corrección (comprobación) | Almuerzo pasa a verdadero | RN-02 | OK |
 | 2.19 | Carmen | Consulta el importe (comprobación) | 65 km x 0,24 + 20 = 35,60 euros, calculado con la función `fImporteDieta` | RN-01, RC-01 | OK |
 | 2.20 | Javier | Escribe el informe con prioridad alta (debe aceptarse) | Nueva fila en `Informes` | RI-17 | OK |
-| 2.21 | Sistema | Actualiza la prioridad del instituto (comprobación) | Media de urgente (4), alta (3) y alta (3) = 3,33, es decir, alta. No existen la función `fPrioridadCentro` ni los triggers que cita la memoria | RN-03, RC-17 | **FALLA** (obtenido: baja) |
+| 2.21 | Sistema | Actualiza la prioridad del instituto (comprobación) | Media de urgente (4), alta (3) y alta (3) = 3,33, es decir, alta (`fPrioridadCentro` y los disparadores de RN-03) | RN-03, RC-17 | OK |
 | 2.22 | Marta | Consulta el estado de su cita (comprobación) | Concertada | RC-14 | OK |
 | 2.23 | Javier | Pide 3 días de asuntos personales (debe aceptarse) | Nueva fila en `DiasAsuntosPersonales` | RI-20 | OK |
 | 2.24 | Javier | Consulta los días que le quedan (comprobación) | 4 - 3 = 1 | RC-02 | OK |

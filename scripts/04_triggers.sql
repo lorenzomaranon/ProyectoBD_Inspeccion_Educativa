@@ -227,3 +227,110 @@ BEGIN
 END//
 
 DELIMITER ;
+
+-- =====================================================================
+-- RN-03: la prioridad de un centro la calcula el sistema (fPrioridadCentro).
+-- Lo que se escriba a mano en CentrosEducativos.Prioridad se ignora, y se
+-- recalcula cada vez que cambia una anotacion, cita o informe del centro.
+-- =====================================================================
+DELIMITER //
+
+CREATE TRIGGER trCentrosPrioridadIns BEFORE INSERT ON CentrosEducativos
+FOR EACH ROW
+BEGIN
+    SET NEW.Prioridad = fPrioridadCentro(NEW.Identificacion);
+END//
+
+CREATE TRIGGER trCentrosPrioridadUpd BEFORE UPDATE ON CentrosEducativos
+FOR EACH ROW
+BEGIN
+    SET NEW.Prioridad = fPrioridadCentro(NEW.Identificacion);
+END//
+
+-- Anotaciones
+CREATE TRIGGER trAnotacionesPrioridadIns AFTER INSERT ON Anotaciones
+FOR EACH ROW
+BEGIN
+    CALL actualizarPrioridadCentro(NEW.Centro);
+END//
+
+CREATE TRIGGER trAnotacionesPrioridadUpd AFTER UPDATE ON Anotaciones
+FOR EACH ROW
+BEGIN
+    CALL actualizarPrioridadCentro(NEW.Centro);
+    IF OLD.Centro <> NEW.Centro THEN
+        CALL actualizarPrioridadCentro(OLD.Centro);
+    END IF;
+END//
+
+CREATE TRIGGER trAnotacionesPrioridadDel AFTER DELETE ON Anotaciones
+FOR EACH ROW
+BEGIN
+    CALL actualizarPrioridadCentro(OLD.Centro);
+END//
+
+-- Citas (el centro es el del alumno)
+CREATE TRIGGER trCitasPrioridadIns AFTER INSERT ON Citas
+FOR EACH ROW
+BEGIN
+    CALL actualizarPrioridadCentro((SELECT Centro FROM Alumnos WHERE oid_Persona = NEW.Alumno));
+END//
+
+CREATE TRIGGER trCitasPrioridadUpd AFTER UPDATE ON Citas
+FOR EACH ROW
+BEGIN
+    CALL actualizarPrioridadCentro((SELECT Centro FROM Alumnos WHERE oid_Persona = NEW.Alumno));
+    IF OLD.Alumno <> NEW.Alumno THEN
+        CALL actualizarPrioridadCentro((SELECT Centro FROM Alumnos WHERE oid_Persona = OLD.Alumno));
+    END IF;
+END//
+
+CREATE TRIGGER trCitasPrioridadDel AFTER DELETE ON Citas
+FOR EACH ROW
+BEGIN
+    CALL actualizarPrioridadCentro((SELECT Centro FROM Alumnos WHERE oid_Persona = OLD.Alumno));
+END//
+
+-- Informes (el centro es el de su visita)
+CREATE TRIGGER trInformesPrioridadIns AFTER INSERT ON Informes
+FOR EACH ROW
+BEGIN
+    CALL actualizarPrioridadCentro((SELECT Centro FROM Visitas WHERE oid_Visita = NEW.oid_Visita));
+END//
+
+CREATE TRIGGER trInformesPrioridadUpd AFTER UPDATE ON Informes
+FOR EACH ROW
+BEGIN
+    CALL actualizarPrioridadCentro((SELECT Centro FROM Visitas WHERE oid_Visita = NEW.oid_Visita));
+    IF OLD.oid_Visita <> NEW.oid_Visita THEN
+        CALL actualizarPrioridadCentro((SELECT Centro FROM Visitas WHERE oid_Visita = OLD.oid_Visita));
+    END IF;
+END//
+
+CREATE TRIGGER trInformesPrioridadDel AFTER DELETE ON Informes
+FOR EACH ROW
+BEGIN
+    CALL actualizarPrioridadCentro((SELECT Centro FROM Visitas WHERE oid_Visita = OLD.oid_Visita));
+END//
+
+-- Si una visita cambia de centro, su informe pasa al otro centro.
+CREATE TRIGGER trVisitasPrioridadCentro AFTER UPDATE ON Visitas
+FOR EACH ROW
+BEGIN
+    IF OLD.Centro <> NEW.Centro THEN
+        CALL actualizarPrioridadCentro(OLD.Centro);
+        CALL actualizarPrioridadCentro(NEW.Centro);
+    END IF;
+END//
+
+-- Si un alumno cambia de centro, sus citas pasan al otro centro.
+CREATE TRIGGER trAlumnosPrioridadCentro AFTER UPDATE ON Alumnos
+FOR EACH ROW
+BEGIN
+    IF OLD.Centro <> NEW.Centro THEN
+        CALL actualizarPrioridadCentro(OLD.Centro);
+        CALL actualizarPrioridadCentro(NEW.Centro);
+    END IF;
+END//
+
+DELIMITER ;

@@ -41,6 +41,22 @@ DROP TRIGGER IF EXISTS trCitasFechasUpd;
 DROP PROCEDURE IF EXISTS comprobarTutorAlumno;
 DROP PROCEDURE IF EXISTS comprobarCitaFechaPasada;
 
+DROP TRIGGER IF EXISTS trCentrosPrioridadIns;
+DROP TRIGGER IF EXISTS trCentrosPrioridadUpd;
+DROP TRIGGER IF EXISTS trAnotacionesPrioridadIns;
+DROP TRIGGER IF EXISTS trAnotacionesPrioridadUpd;
+DROP TRIGGER IF EXISTS trAnotacionesPrioridadDel;
+DROP TRIGGER IF EXISTS trCitasPrioridadIns;
+DROP TRIGGER IF EXISTS trCitasPrioridadUpd;
+DROP TRIGGER IF EXISTS trCitasPrioridadDel;
+DROP TRIGGER IF EXISTS trInformesPrioridadIns;
+DROP TRIGGER IF EXISTS trInformesPrioridadUpd;
+DROP TRIGGER IF EXISTS trInformesPrioridadDel;
+DROP TRIGGER IF EXISTS trVisitasPrioridadCentro;
+DROP TRIGGER IF EXISTS trAlumnosPrioridadCentro;
+DROP PROCEDURE IF EXISTS actualizarPrioridadCentro;
+DROP FUNCTION IF EXISTS fPrioridadCentro;
+
 DROP TABLE IF EXISTS Dietas;
 DROP TABLE IF EXISTS Desplazamientos;
 DROP TABLE IF EXISTS DiasAsuntosPersonales;

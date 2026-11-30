@@ -174,3 +174,49 @@ BEGIN
     RETURN vKm * vTarifa + IF(vAlmuerzo, vPlus, 0);
 END//
 DELIMITER ;
+
+-- RN-03: prioridad de un centro = media de las prioridades de sus anotaciones,
+-- citas e informes (baja = 1, media = 2, alta = 3, urgente = 4), redondeada al
+-- nivel mas proximo (un empate x,5 sube: 2,5 -> alta).
+--  * Anotaciones: por su Centro.
+--  * Citas: por el centro del alumno. Solo las concertadas tienen prioridad.
+--  * Informes: por el centro de su visita.
+-- Solo cuentan las que tienen prioridad. Sin ninguna, el centro es 'baja'.
+DELIMITER //
+CREATE OR REPLACE FUNCTION fPrioridadCentro(pCentro INT)
+RETURNS ENUM('baja', 'media', 'alta', 'urgente')
+READS SQL DATA
+BEGIN
+    DECLARE vMedia DECIMAL(6,4);
+
+    SELECT AVG(FIELD(p.Prioridad, 'baja', 'media', 'alta', 'urgente'))
+      INTO vMedia
+      FROM (
+            SELECT a.Prioridad FROM Anotaciones a
+             WHERE a.Centro = pCentro
+            UNION ALL
+            SELECT c.Prioridad FROM Citas c
+              JOIN Alumnos al ON al.oid_Persona = c.Alumno
+             WHERE al.Centro = pCentro AND c.Prioridad IS NOT NULL
+            UNION ALL
+            SELECT i.Prioridad FROM Informes i
+              JOIN Visitas v ON v.oid_Visita = i.oid_Visita
+             WHERE v.Centro = pCentro AND i.Prioridad IS NOT NULL
+           ) AS p;
+
+    IF vMedia IS NULL THEN
+        RETURN 'baja';
+    END IF;
+    RETURN ELT(ROUND(vMedia), 'baja', 'media', 'alta', 'urgente');
+END//
+
+-- RN-03: recalcula y guarda la prioridad de un centro.
+CREATE OR REPLACE PROCEDURE actualizarPrioridadCentro(IN pCentro INT)
+BEGIN
+    IF pCentro IS NOT NULL THEN
+        UPDATE CentrosEducativos
+           SET Prioridad = fPrioridadCentro(pCentro)
+         WHERE Identificacion = pCentro;
+    END IF;
+END//
+DELIMITER ;
