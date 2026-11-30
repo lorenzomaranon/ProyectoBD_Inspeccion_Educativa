@@ -67,8 +67,9 @@ note as RN09
 end note
 
 note as RN10
-  RN-10: El sistema debe evitar que una cita quede concertada
-  sin fecha, hora o inspector.
+  RN-10: El sistema debe evitar que una cita concertada no tenga fecha, 
+  hora o inspector; que una cita pendiente 
+  de revisión los tenga y que una cita rechazada tenga inspector.
 end note
 
 note as RN11
