@@ -65,7 +65,7 @@ BEGIN
 
     IF vEstado <> 'Finalizada' THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'R-01: solo una visita Finalizada puede tener desplazamiento';
+            SET MESSAGE_TEXT = 'RN-06: solo una visita Finalizada puede tener desplazamiento';
     END IF;
 
     -- Otro desplazamiento del mismo inspector y día que choque con este:
