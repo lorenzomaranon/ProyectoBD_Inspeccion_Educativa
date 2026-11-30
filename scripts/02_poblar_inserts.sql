@@ -340,32 +340,32 @@ INSERT INTO Tutelas (Tutor, Alumno, Parentesco) VALUES
 
 -- Las citas concertadas las atiende un inspector de la zona del centro del alumno
 INSERT INTO Citas (Num_solicitud, Fecha, Hora, Titulo, TextoSolicitud, Estado, Prioridad, Procedencia, Tutor, Alumno, Inspector) VALUES
-    (101, '2026-12-03', '10:00', 'Adaptación curricular', 'Solicito una reunión para revisar la adaptación curricular de mi hijo en Matemáticas.', 'Concertada', 'alta', 'Portal_Citas', 5, 8, 1),
+    (101, CURDATE() + INTERVAL 4 DAY, '10:00', 'Adaptación curricular', 'Solicito una reunión para revisar la adaptación curricular de mi hijo en Matemáticas.', 'Concertada', 'alta', 'Portal_Citas', 5, 8, 1),
     (102, NULL, NULL, 'Cambio de grupo', 'Pido información sobre el procedimiento para que mi hija cambie de grupo.', 'PendienteDeRevision', NULL, 'Portal_Citas', 7, 9, NULL),
-    (103, '2026-12-09', '11:30', 'Absentismo escolar', 'Quiero tratar las faltas de asistencia de mi hija y las medidas que ha tomado el centro.', 'Concertada', 'media', 'Llamada', 5, 10, 1),
+    (103, CURDATE() + INTERVAL 10 DAY, '11:30', 'Absentismo escolar', 'Quiero tratar las faltas de asistencia de mi hija y las medidas que ha tomado el centro.', 'Concertada', 'media', 'Llamada', 5, 10, 1),
     (104, NULL, NULL, 'Notas del trimestre', 'Deseo reclamar la calificación de Lengua de la primera evaluación.', 'Rechazada', NULL, 'Portal_Citas', 7, 10, NULL),
-    (105, '2026-12-11', '09:30', 'Convivencia en el aula', 'Solicito una reunión por un problema de convivencia en el aula de mi hija.', 'Concertada', 'alta', 'Agenda', 7, 9, 3),
-    (106, '2026-12-15', '10:00', 'Acoso escolar', 'Comunico una posible situación de acoso a mi hijo y pido la intervención de la inspección.', 'Concertada', 'urgente', 'Portal_Citas', 55, 67, 2),
+    (105, CURDATE() + INTERVAL 12 DAY, '09:30', 'Convivencia en el aula', 'Solicito una reunión por un problema de convivencia en el aula de mi hija.', 'Concertada', 'alta', 'Agenda', 7, 9, 3),
+    (106, CURDATE() + INTERVAL 16 DAY, '10:00', 'Acoso escolar', 'Comunico una posible situación de acoso a mi hijo y pido la intervención de la inspección.', 'Concertada', 'urgente', 'Portal_Citas', 55, 67, 2),
     (107, NULL, NULL, 'Beca de transporte', 'Pregunto por la ayuda de transporte escolar para mi hija, que vive fuera del casco urbano.', 'PendienteDeRevision', NULL, 'Llamada', 60, 67, NULL),
-    (108, '2026-12-17', '12:00', 'Orientación académica', 'Necesito orientación sobre las opciones de Bachillerato para mi hijo.', 'Concertada', 'baja', 'Agenda', 56, 68, 2),
+    (108, CURDATE() + INTERVAL 18 DAY, '12:00', 'Orientación académica', 'Necesito orientación sobre las opciones de Bachillerato para mi hijo.', 'Concertada', 'baja', 'Agenda', 56, 68, 2),
     (109, NULL, NULL, 'Comedor escolar', 'Solicito información sobre las plazas de comedor y los criterios de adjudicación.', 'PendienteDeRevision', NULL, 'Portal_Citas', 57, 69, NULL),
-    (110, '2026-12-02', '09:00', 'Necesidades educativas especiales', 'Pido una reunión para revisar el apoyo que recibe mi hijo por sus necesidades específicas.', 'Concertada', 'media', 'Portal_Citas', 58, 70, 2),
+    (110, CURDATE() + INTERVAL 3 DAY, '09:00', 'Necesidades educativas especiales', 'Pido una reunión para revisar el apoyo que recibe mi hijo por sus necesidades específicas.', 'Concertada', 'media', 'Portal_Citas', 58, 70, 2),
     (111, NULL, NULL, 'Cambio de centro', 'Quiero conocer el procedimiento para solicitar un traslado de centro a mitad de curso.', 'Rechazada', NULL, 'Llamada', 63, 70, NULL),
     (112, NULL, NULL, 'Transporte escolar', 'Comunico que la ruta del transporte escolar llega con mucho retraso desde octubre.', 'PendienteDeRevision', NULL, 'Llamada', 59, 71, NULL),
-    (113, '2026-12-04', '13:00', 'Falta de profesorado', 'Mi hija lleva dos semanas sin profesor de Inglés; solicito que se tomen medidas.', 'Concertada', 'alta', 'Portal_Citas', 60, 72, 1),
+    (113, CURDATE() + INTERVAL 5 DAY, '13:00', 'Falta de profesorado', 'Mi hija lleva dos semanas sin profesor de Inglés; solicito que se tomen medidas.', 'Concertada', 'alta', 'Portal_Citas', 60, 72, 1),
     (114, NULL, NULL, 'Expediente académico', 'Solicito una copia del expediente académico de mi hijo para un traslado.', 'Rechazada', NULL, 'Portal_Citas', 61, 73, NULL),
     (115, NULL, NULL, 'Actividades extraescolares', 'Deseo consultar las condiciones de las actividades extraescolares del centro.', 'PendienteDeRevision', NULL, 'Portal_Citas', 66, 73, NULL),
-    (116, '2026-12-10', '10:30', 'Evaluación de mi hijo', 'No estoy de acuerdo con la evaluación final de mi hijo y quiero revisarla.', 'Concertada', 'media', 'Llamada', 62, 74, 4),
-    (117, '2026-12-14', '11:00', 'Instalaciones del centro', 'Las aulas del ala norte tienen goteras y quiero que la inspección lo conozca.', 'Concertada', 'media', 'Agenda', 63, 75, 3),
+    (116, CURDATE() + INTERVAL 11 DAY, '10:30', 'Evaluación de mi hijo', 'No estoy de acuerdo con la evaluación final de mi hijo y quiero revisarla.', 'Concertada', 'media', 'Llamada', 62, 74, 4),
+    (117, CURDATE() + INTERVAL 15 DAY, '11:00', 'Instalaciones del centro', 'Las aulas del ala norte tienen goteras y quiero que la inspección lo conozca.', 'Concertada', 'media', 'Agenda', 63, 75, 3),
     (118, NULL, NULL, 'Protocolo de absentismo', 'Pido información sobre el protocolo que sigue el centro ante las faltas continuadas.', 'PendienteDeRevision', NULL, 'Portal_Citas', 64, 76, NULL),
-    (119, '2026-12-16', '09:30', 'Ratio de alumnos', 'El grupo de mi hijo supera los 30 alumnos y solicito que se revise la ratio.', 'Concertada', 'baja', 'Portal_Citas', 57, 76, 3),
+    (119, CURDATE() + INTERVAL 17 DAY, '09:30', 'Ratio de alumnos', 'El grupo de mi hijo supera los 30 alumnos y solicito que se revise la ratio.', 'Concertada', 'baja', 'Portal_Citas', 57, 76, 3),
     (120, NULL, NULL, 'Libros de texto', 'Quiero conocer el programa de gratuidad de libros de texto y cómo solicitarlo.', 'Rechazada', NULL, 'Portal_Citas', 65, 77, NULL),
     (121, NULL, NULL, 'Tutoría con el orientador', 'Pido una reunión con el orientador por la desmotivación de mi hijo.', 'PendienteDeRevision', NULL, 'Llamada', 66, 78, NULL),
-    (122, '2026-12-18', '10:00', 'Atención al alumnado con altas capacidades', 'Solicito la evaluación de mi hija para valorar medidas de atención a altas capacidades.', 'Concertada', 'alta', 'Portal_Citas', 55, 79, 13),
+    (122, CURDATE() + INTERVAL 19 DAY, '10:00', 'Atención al alumnado con altas capacidades', 'Solicito la evaluación de mi hija para valorar medidas de atención a altas capacidades.', 'Concertada', 'alta', 'Portal_Citas', 55, 79, 13),
     (123, NULL, NULL, 'Cambio de turno de comedor', 'Pido cambiar el turno de comedor de mi hijo por motivos laborales.', 'Rechazada', NULL, 'Llamada', 57, 69, NULL),
-    (124, '2026-12-21', '10:00', 'Seguimiento de mi hija', 'Solicito una reunión de seguimiento tras la medida de apoyo que se acordó el curso pasado.', 'Concertada', 'media', 'Portal_Citas', 64, 88, 17),
+    (124, CURDATE() + INTERVAL 22 DAY, '10:00', 'Seguimiento de mi hija', 'Solicito una reunión de seguimiento tras la medida de apoyo que se acordó el curso pasado.', 'Concertada', 'media', 'Portal_Citas', 64, 88, 17),
     (125, NULL, NULL, 'Duda sobre la matrícula', 'Quiero saber si puedo matricular a mi hijo en otro centro de la zona.', 'PendienteDeRevision', NULL, 'Portal_Citas', 65, 89, NULL),
-    (126, '2026-12-22', '15:30', 'Reunión fuera del horario lectivo', 'Solo puedo asistir por la tarde; solicito una reunión sobre la evaluación de mi hija.', 'Concertada', 'media', 'Portal_Citas', 56, 80, 12);
+    (126, CURDATE() + INTERVAL 23 DAY, '15:30', 'Reunión fuera del horario lectivo', 'Solo puedo asistir por la tarde; solicito una reunión sobre la evaluación de mi hija.', 'Concertada', 'media', 'Portal_Citas', 56, 80, 12);
 
 INSERT INTO DocumentosCita (Num_solicitud, DocumentacionAdjunta) VALUES
     (101, 'informe_orientacion.pdf'),
@@ -474,22 +474,22 @@ INSERT INTO Tareas (Fecha, HoraInicio, HoraFin, Descripcion, Responsable, Jefe) 
     (NULL, '09:00', NULL, NULL, 14, 1),
     ('2026-12-04', '10:00', '11:00', 'Revisión de la documentación de las anotaciones de la zona.', 13, 1);
 
--- Origen, Destino y Km a NULL: primer desplazamiento del dia, sale de Cadiz
-INSERT INTO Desplazamientos (oid_Visita, HoraSalida, HoraLlegadaDomicilio, Origen, Destino, Km) VALUES
-    (1, '08:30', NULL, NULL, NULL, NULL),
-    (2, '11:30', '14:10', 'IES Columela', 'IES La Caleta', 2.5),
-    (3, '09:15', NULL, NULL, NULL, NULL),
-    (4, '12:15', '15:10', 'IES Padre Luis Coloma', 'CEIP Al Ándalus', 4.0),
-    (5, '09:30', '14:00', NULL, NULL, NULL),
-    (6, '09:15', '13:30', NULL, NULL, NULL),
-    (7, '07:45', '12:50', NULL, NULL, NULL),
-    (8, '08:15', '13:10', NULL, NULL, NULL),
-    (9, '08:30', '15:20', NULL, NULL, NULL),
-    (16, '08:30', '14:20', NULL, NULL, NULL),
-    (17, '08:15', '12:40', NULL, NULL, NULL),
-    (18, '08:15', NULL, NULL, NULL, NULL),
-    (19, '10:45', NULL, 'CEIP Andrés de Ribera', 'IES San Telmo', 3.5),
-    (20, '12:45', '15:25', 'IES San Telmo', 'IES Padre Luis Coloma', 2.8);
+-- Origen y Km a NULL: primer desplazamiento del dia, sale de Cadiz
+INSERT INTO Desplazamientos (oid_Visita, HoraSalida, HoraLlegadaDomicilio, Origen, Km) VALUES
+    (1, '08:30', NULL, NULL, NULL),
+    (2, '11:30', '14:10', 'IES Columela', 2.5),
+    (3, '09:15', NULL, NULL, NULL),
+    (4, '12:15', '15:10', 'IES Padre Luis Coloma', 4.0),
+    (5, '09:30', '14:00', NULL, NULL),
+    (6, '09:15', '13:30', NULL, NULL),
+    (7, '07:45', '12:50', NULL, NULL),
+    (8, '08:15', '13:10', NULL, NULL),
+    (9, '08:30', '15:20', NULL, NULL),
+    (16, '08:30', '14:20', NULL, NULL),
+    (17, '08:15', '12:40', NULL, NULL),
+    (18, '08:15', NULL, NULL, NULL),
+    (19, '10:45', NULL, 'CEIP Andrés de Ribera', 3.5),
+    (20, '12:45', '15:25', 'IES San Telmo', 2.8);
 
 -- Almuerzo es verdadero si la llegada al domicilio es posterior a las 15:00 (RN-02)
 INSERT INTO Dietas (oid_Visita, Almuerzo) VALUES

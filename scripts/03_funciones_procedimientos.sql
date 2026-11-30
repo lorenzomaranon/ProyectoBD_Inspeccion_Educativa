@@ -138,7 +138,7 @@ IF NOT EXISTS(SELECT 1 FROM Tutelas WHERE Tutor = pTutor and Alumno = pAlumno) T
 END//
 DELIMITER ;
 
--- RN-04: El sistema debe evitar que se asigne a una cita una fecha anterior a la actual.
+-- RN-04: El sistema debe evitar que se asigne a una cita una fecha y hora anterior a la actual.
 DELIMITER //
 CREATE OR REPLACE PROCEDURE comprobarCitaFechaPasada(IN pDate DATE, IN pTime TIME)
 BEGIN   
