@@ -156,3 +156,57 @@ JOIN CentrosEducativos c ON c.Identificacion = v.Centro
 WHERE i.Prioridad IS NOT NULL
 GROUP BY c.Identificacion, c.Nombre
 HAVING AVG(i.Prioridad + 0) >= 3;
+-- Consultas sobre Desplazamientos y Dietas:
+
+-- Liquidación de dietas de cada inspector en noviembre de 2026.
+--      Mostrar: nombre y apellidos del inspector, número de desplazamientos,
+--        km totales, número de almuerzos e importe total a cobrar.
+--      Condiciones: desplazamientos de visitas con fecha entre el 1 y el 30
+--        de noviembre de 2026. El primer desplazamiento (Origen NULL) cuenta
+--        los km desde Cádiz al centro (KmDesdeCadiz).
+--      Orden: de mayor a menor importe.
+
+SELECT p.Nombre, p.Apellidos,
+       COUNT(*) AS Desplazamientos,
+       ROUND(SUM(IF(d.Origen IS NULL, c.KmDesdeCadiz, d.Km)), 2) AS Km, -- sin origen sale de Cádiz; ROUND quita los decimales sueltos del REAL
+       SUM(COALESCE(di.Almuerzo, FALSE)) AS Almuerzos, -- TRUE cuenta como 1
+       SUM(fImporteDieta(d.oid_Visita)) AS Importe -- km * tarifa + plus almuerzo del curso
+FROM Desplazamientos d
+JOIN Visitas v ON v.oid_Visita = d.oid_Visita
+JOIN CentrosEducativos c ON c.Identificacion = v.Centro
+JOIN Personas p ON p.oid_Persona = v.Responsable
+LEFT JOIN Dietas di ON di.oid_Visita = d.oid_Visita -- LEFT por si un desplazamiento no tiene dieta
+WHERE v.Fecha >= '2026-11-01' AND v.Fecha <= '2026-11-30'
+GROUP BY v.Responsable, p.Nombre, p.Apellidos
+ORDER BY Importe DESC;
+
+-- Ruta diaria de cada inspector.
+--      Mostrar: identificador del inspector, fecha, hora de salida, origen
+--        del tramo ('Cádiz' en el primero), centro de destino, km del tramo
+--        y tipo de tramo ('Desde Cádiz' o 'Entre centros').
+--      Condiciones: todos los desplazamientos registrados.
+--      Orden: por inspector, fecha y hora de salida, para seguir la ruta.
+
+SELECT v.Responsable AS Inspector, v.Fecha, d.HoraSalida,
+       COALESCE(d.Origen, 'Cádiz') AS Origen, -- Origen NULL: sale de Cádiz
+       c.Nombre AS Destino,
+       IF(d.Origen IS NULL, c.KmDesdeCadiz, d.Km) AS Km,
+       CASE WHEN d.Origen IS NULL THEN 'Desde Cádiz' ELSE 'Entre centros' END AS Tramo
+FROM Desplazamientos d
+JOIN Visitas v ON v.oid_Visita = d.oid_Visita
+JOIN CentrosEducativos c ON c.Identificacion = v.Centro
+ORDER BY v.Responsable, v.Fecha, d.HoraSalida;
+
+-- Visitas finalizadas sin desplazamiento registrado (el inspector no cobraría la dieta).
+--      Mostrar: número de visita, fecha, nombre del centro y nombre y
+--        apellidos del inspector responsable.
+--      Condiciones: estado 'Finalizada' y sin fila en Desplazamientos.
+--      Orden: por fecha.
+
+SELECT v.oid_Visita, v.Fecha, c.Nombre AS Centro, p.Nombre, p.Apellidos
+FROM Visitas v
+JOIN CentrosEducativos c ON c.Identificacion = v.Centro
+JOIN Personas p ON p.oid_Persona = v.Responsable
+LEFT JOIN Desplazamientos d ON d.oid_Visita = v.oid_Visita -- LEFT para quedarnos con las que no tienen desplazamiento
+WHERE v.Estado = 'Finalizada' AND d.oid_Visita IS NULL
+ORDER BY v.Fecha;
