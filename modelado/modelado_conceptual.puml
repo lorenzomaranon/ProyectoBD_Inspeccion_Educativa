@@ -110,7 +110,6 @@ class Desplazamiento{
     HoraSalida: time
     HoraLlegadaDomicilio: time [0..1]
     Origen: string [0..1]
-    Destino: string [0..1]
     Km: real [0..1]
 }
 

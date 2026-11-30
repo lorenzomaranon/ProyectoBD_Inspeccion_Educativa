@@ -171,7 +171,6 @@ CREATE TABLE Desplazamientos (
     HoraSalida TIME NOT NULL,
     HoraLlegadaDomicilio TIME NULL,
     Origen VARCHAR(100) NULL,              -- NULL: primer desplazamiento, sale de Cádiz
-    Destino VARCHAR(100) NULL,
     Km REAL NULL,                          -- km del tramo entre centros
     PRIMARY KEY (oid_Visita),
     CONSTRAINT fk_desplazamientos_visita FOREIGN KEY (oid_Visita)
