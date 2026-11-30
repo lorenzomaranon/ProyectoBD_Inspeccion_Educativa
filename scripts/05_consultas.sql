@@ -258,7 +258,7 @@ SELECT P.Nombre, P.Apellidos, C.Nombre AS Centro,
 
 SELECT P.Nombre, P.Apellidos, C.Nombre AS Centro, COUNT(*) AS NumAsignaturas
   FROM Personas P
-  JOIN Profesores PR ON P.oid_Persona = PR.oid_PersonaCentrosEducativos
+  JOIN Profesores PR ON P.oid_Persona = PR.oid_Persona
   JOIN CentrosEducativos C ON PR.Centro = C.Identificacion
   JOIN AsignaturasProfesor AP ON AP.oid_Persona = PR.oid_Persona
  GROUP BY PR.oid_Persona, P.Nombre, P.Apellidos, C.Nombre
