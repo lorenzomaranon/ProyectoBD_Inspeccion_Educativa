@@ -5,25 +5,25 @@ DELIMITER //
 CREATE TRIGGER trVisitasSolapamientoIns BEFORE INSERT ON Visitas
 FOR EACH ROW
 BEGIN
-    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, NULL, NULL);
+    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, NULL, NULL, NULL);
 END//
 
 CREATE TRIGGER trVisitasSolapamientoUpd BEFORE UPDATE ON Visitas
 FOR EACH ROW
 BEGIN
-    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, OLD.oid_Visita, NULL);
+    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, OLD.oid_Visita, NULL, NULL);
 END//
 
 CREATE TRIGGER trTareasSolapamientoIns BEFORE INSERT ON Tareas
 FOR EACH ROW
 BEGIN
-    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, NULL, NULL);
+    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, NULL, NULL, NULL);
 END//
 
 CREATE TRIGGER trTareasSolapamientoUpd BEFORE UPDATE ON Tareas
 FOR EACH ROW
 BEGIN
-    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, NULL, OLD.oid_Tarea);
+    CALL comprobarSolapamiento(NEW.Responsable, NEW.Fecha, NEW.HoraInicio, NEW.HoraFin, NULL, OLD.oid_Tarea, NULL);
 END//
 
 CREATE TRIGGER trDesplazamientosIns BEFORE INSERT ON Desplazamientos
@@ -330,6 +330,47 @@ BEGIN
     IF OLD.Centro <> NEW.Centro THEN
         CALL actualizarPrioridadCentro(OLD.Centro);
         CALL actualizarPrioridadCentro(NEW.Centro);
+    END IF;
+END//
+
+DELIMITER ;
+
+-- =====================================================================
+-- RN-05 (desde Citas): una cita concertada es un instante en la agenda del
+-- inspector; no puede caer dentro de una visita o tarea suya, ni coincidir
+-- con otra cita.
+-- RN-15: el responsable de una visita es un inspector de la zona del centro.
+-- =====================================================================
+DELIMITER //
+
+CREATE TRIGGER trCitasSolapamientoIns BEFORE INSERT ON Citas
+FOR EACH ROW
+BEGIN
+    IF NEW.Estado = 'Concertada' THEN
+        CALL comprobarSolapamiento(NEW.Inspector, NEW.Fecha, NEW.Hora, NULL, NULL, NULL, NULL);
+    END IF;
+END//
+
+CREATE TRIGGER trCitasSolapamientoUpd BEFORE UPDATE ON Citas
+FOR EACH ROW
+BEGIN
+    IF NEW.Estado = 'Concertada' THEN
+        CALL comprobarSolapamiento(NEW.Inspector, NEW.Fecha, NEW.Hora, NULL, NULL, NULL, OLD.Num_solicitud);
+    END IF;
+END//
+
+CREATE TRIGGER trVisitasZonaIns BEFORE INSERT ON Visitas
+FOR EACH ROW
+BEGIN
+    CALL comprobarZona(NEW.Responsable, NEW.Centro);
+END//
+
+-- Solo si cambia el responsable o el centro
+CREATE TRIGGER trVisitasZonaUpd BEFORE UPDATE ON Visitas
+FOR EACH ROW
+BEGIN
+    IF NOT (NEW.Responsable <=> OLD.Responsable AND NEW.Centro <=> OLD.Centro) THEN
+        CALL comprobarZona(NEW.Responsable, NEW.Centro);
     END IF;
 END//
 

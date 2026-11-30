@@ -94,11 +94,11 @@ CALL probar('2.9', 'RI-13', 'Redacta una anotación sobre el instituto', FALSE,
   'INSERT INTO Anotaciones (Fecha, Titulo, Descripcion, Prioridad, Inspector, Centro) VALUES (''2026-12-10'',''Convivencia'',''La familia aporta indicios'',''alta'',2,201)');
 
 -- 2.10 Carmen: Asigna a Raúl, de otra zona, una visita al instituto
-CALL probar('2.10', 'Glosario, RC-05', 'Asigna a Raúl, de otra zona, una visita al instituto', TRUE,
+CALL probar('2.10', 'RN-15', 'Asigna a Raúl, de otra zona, una visita al instituto', TRUE,
   'INSERT INTO Visitas (Fecha, HoraInicio, HoraFin, Estado, Responsable, Jefe, Centro) VALUES (''2026-12-14'',''09:00'',''11:00'',''Pendiente'',3,1,201)');
 
 -- 2.11 Carmen: Asigna a Javier una visita a la misma hora que su cita
-CALL probar('2.11', 'Sin regla', 'Asigna a Javier una visita a la misma hora que su cita', TRUE,
+CALL probar('2.11', 'RN-05', 'Asigna a Javier una visita a la misma hora que su cita', TRUE,
   'INSERT INTO Visitas (Fecha, HoraInicio, HoraFin, Estado, Responsable, Jefe, Centro) VALUES (''2026-12-10'',''09:30'',''11:00'',''Pendiente'',2,1,201)');
 
 -- 2.12 Carmen: Programa la visita a Javier el 11/12

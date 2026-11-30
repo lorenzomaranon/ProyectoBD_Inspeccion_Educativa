@@ -20,7 +20,7 @@ El diagrama muestra el estado final esperado en un caso real.
 
 ## 4. Qué ocurre en la base de datos
 
-Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.1: **25 de 27 pasos se comportan como se esperaba**.
+Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.1: **los 27 pasos se comportan como se esperaba**.
 
 El script fija la fecha actual en el 30-11-2026 con `SET timestamp`, de modo que RN-04 da el mismo resultado se ejecute el día que se ejecute. Al terminar la restaura con `SET timestamp = DEFAULT`.
 
@@ -35,8 +35,8 @@ El script fija la fecha actual en el 30-11-2026 con `SET timestamp`, de modo que
 | 2.7 | Conserjería | Concierta la cita con Javier el 10/12 a las 10:00 (debe aceptarse) | La cita pasa a Concertada | RC-07 | OK |
 | 2.8 | Javier | Asigna prioridad urgente a la cita (debe aceptarse) | `Citas.Prioridad` = urgente | RC-03 | OK |
 | 2.9 | Javier | Redacta una anotación sobre el instituto (debe aceptarse) | Nueva fila en `Anotaciones`, prioridad alta | RI-13 | OK |
-| 2.10 | Carmen | Asigna a Raúl, de otra zona, una visita al instituto (debe rechazarse) | En un caso real debería rechazarse: un inspector trabaja en su zona | Glosario, RC-05 | **FALLA** (obtenido: Aceptado) |
-| 2.11 | Carmen | Asigna a Javier una visita a la misma hora que su cita (debe rechazarse) | En un caso real debería avisar; RN-05 solo mira actividades | Sin regla | **FALLA** (obtenido: Aceptado) |
+| 2.10 | Carmen | Asigna a Raúl, de otra zona, una visita al instituto (debe rechazarse) | Rechazado: Raúl es de otra zona | RN-15 | OK |
+| 2.11 | Carmen | Asigna a Javier una visita a la misma hora que su cita (debe rechazarse) | Rechazado: la cita de las 10:00 cae dentro de la visita | RN-05 | OK |
 | 2.12 | Carmen | Programa la visita a Javier el 11/12 (debe aceptarse) | Nueva fila en `Visitas` (`v1`), Pendiente | RC-05, RC-09 | OK |
 | 2.13 | Javier | Realiza la visita (debe aceptarse) | `v1.Estado` pasa a Finalizada | RC-11 | OK |
 | 2.14 | Javier | Registra el desplazamiento: llegada a las 14:40 (debe aceptarse) | `Desplazamientos` desde Cádiz | RN-01 | OK |
@@ -56,8 +56,7 @@ El script fija la fecha actual en el 30-11-2026 con `SET timestamp`, de modo que
 
 ## 5. Problemas detectados en un caso real
 
-- **La zona no se controla.** Se puede asignar a un inspector un centro de otra zona.
-- **Las citas no están en el calendario.** Se puede asignar una visita a un inspector a la hora a la que tiene una cita.
+- **Una cita cuenta como un instante.** RN-05 solo bloquea la hora de inicio de la cita: una visita que empiece a las 10:05 se acepta aunque la cita de las 10:00 siga en curso.
 - **Un centro puede quedarse sin responsable** (CEIP Pinsapar en este escenario), aunque RN-13 exige exactamente uno. La memoria ya lo recoge como restricción documentada.
 - **Los días de asuntos personales no tienen fecha**, así que no se puede impedir asignar actividades en un día libre.
 

@@ -37,6 +37,7 @@ end note
 note as RN04
   RN-04: El sistema debe evitar que se asigne a una 
   cita una fecha anterior a la actual
+end note
 
 note as RN05
   RN-05: El sistema debe evitar que un inspector pueda tener
@@ -91,6 +92,12 @@ note as RN14
   RN-14: El sistema debe evitar que una cita que no esté
   concertada tenga nivel de prioridad; ésta la asigna el
   inspector que atiende la cita.
+end note
+
+note as RN15
+  RN-15: El sistema debe evitar que el responsable de una
+  visita sea un inspector de una zona distinta a la del
+  centro visitado.
 end note
 
 'CLASES:'
@@ -241,8 +248,8 @@ Actividad <|-- Tarea: {disjunta, completa}
 Zona "1" -- "*" CentroEducativo
 Inspector "*" -- "1" Zona: trabajaEn >
 Inspector "1" -- "*" Anotacion: redacta >
-Inspector "1 jefe" -- "*" Actividad: realiza >
-Inspector "1 responsable" -- "*" Actividad: asigna >
+Inspector "1 jefe" -- "*" Actividad: asigna >
+Inspector "1 responsable" -- "*" Actividad: realiza >
 Inspector "0..1" -- "*" Cita : atiende >
 TutorLegal "1..*" -- "1..*" Alumno : responsableDe > 
 (TutorLegal, Alumno) .. Tutela
@@ -277,6 +284,7 @@ RN04 .. Cita
 
 RN05 .. Actividad
 RN05 .. Inspector
+RN05 .. Cita
 
 RN06 .. Visita
 RN06 .. Informe
@@ -303,5 +311,10 @@ RN13 .. Profesor
 
 RN14 .. Cita
 RN14 .. Inspector
+
+RN15 .. Visita
+RN15 .. Inspector
+RN15 .. CentroEducativo
+RN15 .. Zona
 
 @enduml

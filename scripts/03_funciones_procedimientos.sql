@@ -1,26 +1,28 @@
 USE inspeccion_educativa;
 
 -- =====================================================================
--- Regla R-05: no se solapan las actividades (Visitas y Tareas) de un
--- mismo inspector responsable en la misma fecha.
--- Junta visitas y tareas del mismo inspector y día, y da error si alguna empieza 
--- a la misma hora o se cruza con el intervalo. Si no tiene HoraFin, se trata como 
--- un instante (solo su HoraInicio). Que una acabe justo cuando empieza la otra no 
+-- Regla RN-05: no se solapan las actividades (Visitas y Tareas) ni las citas
+-- concertadas de un mismo inspector en la misma fecha.
+-- Junta visitas, tareas y citas del mismo inspector y día, y da error si alguna
+-- empieza a la misma hora o se cruza con el intervalo. Si no tiene HoraFin, se
+-- trata como un instante (solo su hora de inicio); las citas siempre son un
+-- instante (solo su Hora). Que una acabe justo cuando empieza la otra no
 -- cuenta como solape. En un UPDATE se excluye la propia fila.
--- Las visitas Rechazadas no ocupan la agenda, asi que no cuentan.
+-- Las visitas Rechazadas y las citas no concertadas no ocupan la agenda.
 -- =====================================================================
 
 DELIMITER //
 
--- pExcluirVisita / pExcluirTarea: id de la fila que se esta modificando
--- (para no compararla consigo misma en un UPDATE). NULL en un INSERT.
+-- pExcluirVisita / pExcluirTarea / pExcluirCita: id de la fila que se esta
+-- modificando (para no compararla consigo misma en un UPDATE). NULL en un INSERT.
 CREATE PROCEDURE comprobarSolapamiento(
     IN pResponsable INT,
     IN pFecha DATE,
     IN pInicio TIME,
     IN pFin TIME,
     IN pExcluirVisita SMALLINT,
-    IN pExcluirTarea SMALLINT
+    IN pExcluirTarea SMALLINT,
+    IN pExcluirCita INT
 )
 BEGIN
     IF pResponsable IS NOT NULL AND pFecha IS NOT NULL THEN
@@ -35,9 +37,15 @@ BEGIN
                 SELECT 'T', oid_Tarea, HoraInicio, HoraFin
                 FROM Tareas
                 WHERE Responsable = pResponsable AND Fecha = pFecha
+                UNION ALL
+                SELECT 'C', Num_solicitud, Hora, NULL
+                FROM Citas
+                WHERE Inspector = pResponsable AND Fecha = pFecha
+                  AND Estado = 'Concertada'
             ) AS a
             WHERE NOT (a.tipo = 'V' AND a.id <=> pExcluirVisita)
               AND NOT (a.tipo = 'T' AND a.id <=> pExcluirTarea)
+              AND NOT (a.tipo = 'C' AND a.id <=> pExcluirCita)
               AND (
                     a.HoraInicio = pInicio
                  OR (pInicio < COALESCE(a.HoraFin, a.HoraInicio)
@@ -45,7 +53,7 @@ BEGIN
               )
         ) THEN
             SIGNAL SQLSTATE '45000'
-                SET MESSAGE_TEXT = 'R-05: la actividad se solapa con otra del mismo inspector responsable';
+                SET MESSAGE_TEXT = 'RN-05: se solapa con otra actividad o cita del mismo inspector';
         END IF;
     END IF;
 END//
@@ -81,6 +89,19 @@ BEGIN
     ) THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'RN-12: HoraLlegadaDomicilio solo en el ultimo desplazamiento del dia';
+    END IF;
+END//
+
+-- RN-15: el responsable de una visita debe ser un inspector de la zona del centro.
+CREATE PROCEDURE comprobarZona(IN pResponsable INT, IN pCentro INT)
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+          FROM Inspectores i JOIN CentrosEducativos c ON c.Zona = i.Zona
+         WHERE i.oid_Persona = pResponsable AND c.Identificacion = pCentro
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'RN-15: el inspector responsable no es de la zona del centro';
     END IF;
 END//
 

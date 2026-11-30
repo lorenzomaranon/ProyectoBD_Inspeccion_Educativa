@@ -205,11 +205,12 @@ end note
 note as RN04
   RN-04: El sistema debe evitar que se asigne a una 
   cita una fecha anterior a la actual
+end note
 
 note as RN05
   RN-05: El sistema debe evitar que un inspector pueda tener
   en su calendario dos actividades que coincidan en fecha y
-  hora de manera total o parcial.
+  hora de manera total o parcial. Tampoco pueden coincidir Citas.
 end note
 
 note as RN06
@@ -261,6 +262,12 @@ note as RN14
   inspector que atiende la cita.
 end note
 
+note as RN15
+  RN-15: El sistema debe evitar que el responsable de una
+  visita sea un inspector de una zona distinta a la del
+  centro visitado.
+end note
+
 RN01 .. Desplazamientos
 RN01 .. Dietas
 RN01 .. Cursos
@@ -278,6 +285,7 @@ RN04 .. Citas
 
 RN05 .. Visitas
 RN05 .. Tareas
+RN05 .. Citas
 
 RN06 .. Visitas
 RN06 .. Informes
@@ -303,5 +311,9 @@ RN13 .. CentrosEducativos
 RN13 .. Profesores
 
 RN14 .. Citas
+
+RN15 .. Visitas
+RN15 .. Inspectores
+RN15 .. CentrosEducativos
 
 @enduml
