@@ -20,9 +20,9 @@ El diagrama muestra el estado final esperado en un caso real.
 
 ## 4. Qué ocurre en la base de datos
 
-Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.0.2: **15 de 21 pasos se comportan como se esperaba**.
+Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.0.2: **20 de 21 pasos se comportan como se esperaba** (solo falla el 1.21).
 
-El desplazamiento del paso 1.14 ya no lleva Destino, porque el modelo conceptual y el relacional no lo guardan (el destino es el centro de la visita). `01_tablas.sql` todavía tiene la columna `Destino` y el CHECK `ch_desplazamientos_tramo` la exige cuando hay `Origen`, así que el 1.14 se rechaza y arrastra a los pasos 1.15, 1.17, 1.18 y 1.20. Con `01_tablas.sql` sin `Destino`, estos cinco pasos dan OK y el resultado es **20 de 21** (solo falla el 1.21).
+`Desplazamientos` ya no tiene la columna `Destino`, igual que el modelo conceptual y el relacional (el destino es el centro de la visita). El CHECK `ch_desplazamientos_tramo` solo exige que `Origen` y `Km` vayan juntos: ambos NULL en el primer desplazamiento del día, o los dos rellenos (con `Km >= 0`) en un tramo entre centros.
 
 | Paso | Quién | Qué ocurre | En la base de datos | Regla o requisito | Resultado |
 |---|---|---|---|---|---|
@@ -39,13 +39,13 @@ El desplazamiento del paso 1.14 ya no lleva Destino, porque el modelo conceptual
 | 1.11 | Lucía | Rellena el informe de la primera visita (debe aceptarse) | `Informes` (`i1`), prioridad media | RI-17 | OK |
 | 1.12 | Lucía | Intenta alargar la primera visita hasta las 12:15 (debe rechazarse) | Rechazado: pisa la segunda visita | RN-05 | OK |
 | 1.13 | Lucía | Termina la segunda visita (debe aceptarse) | `v2.Estado` pasa a Finalizada | RC-11 | OK |
-| 1.14 | Lucía | Registra el tramo entre centros y la llegada a casa a las 16:00 (debe aceptarse) | `Desplazamientos` (`d2`) con origen, 9 km y llegada, sin destino | RN-01, RN-12 | **FALLA** (obtenido: rechazado por `ch_desplazamientos_tramo`, que exige `Destino`) |
-| 1.15 | Lucía | Intenta poner hora de llegada también al primer desplazamiento (debe rechazarse) | Rechazado: no es el último del día | RN-12 | **FALLA** (obtenido: Aceptado, porque `d2` no existe tras el 1.14) |
+| 1.14 | Lucía | Registra el tramo entre centros y la llegada a casa a las 16:00 (debe aceptarse) | `Desplazamientos` (`d2`) con origen, 9 km y llegada | RN-01, RN-12 | OK |
+| 1.15 | Lucía | Intenta poner hora de llegada también al primer desplazamiento (debe rechazarse) | Rechazado: no es el último del día | RN-12 | OK |
 | 1.16 | Sistema | Genera la dieta del primer desplazamiento (debe aceptarse) | `Dietas`: Almuerzo = falso | RN-02 | OK |
-| 1.17 | Sistema | Genera la dieta del segundo; se envía Almuerzo = falso a propósito (debe aceptarse) | El disparador ignora el valor y calcula Almuerzo = verdadero | RN-02 | **FALLA** (obtenido: rechazado por la clave ajena, `d2` no existe) |
-| 1.18 | Sistema | Comprueba el plus de almuerzo (comprobación) | 16:00 es posterior a las 15:00 | RN-02 | **FALLA** (obtenido: NULL, no hay dieta) |
+| 1.17 | Sistema | Genera la dieta del segundo; se envía Almuerzo = falso a propósito (debe aceptarse) | El disparador ignora el valor y calcula Almuerzo = verdadero | RN-02 | OK |
+| 1.18 | Sistema | Comprueba el plus de almuerzo (comprobación) | 16:00 es posterior a las 15:00 | RN-02 | OK |
 | 1.19 | Lucía | Rellena el informe de la segunda visita (debe aceptarse) | `Informes` (`i2`), prioridad alta | RI-17 | OK |
-| 1.20 | Carmen | Consulta el importe del día (comprobación) | (15 + 9) km x 0,24 + 20 = 25,76 euros. No existe la función `fImporteDieta` que cita la memoria: el escenario calcula el importe con una consulta | RN-01, RC-01 | **FALLA** (obtenido: 3,60, solo la dieta de `d1`) |
+| 1.20 | Carmen | Consulta el importe del día (comprobación) | (15 + 9) km x 0,24 + 20 = 25,76 euros. No existe la función `fImporteDieta` que cita la memoria: el escenario calcula el importe con una consulta | RN-01, RC-01 | OK |
 | 1.21 | Sistema | Actualiza la prioridad del CEIP Las Salinas (comprobación) | Su único informe es alto: debería pasar de baja a alta. No existen la función `fPrioridadCentro` ni los triggers que cita la memoria | RN-03, RC-17 | **FALLA** (obtenido: baja) |
 
 ## 5. Problemas detectados en un caso real

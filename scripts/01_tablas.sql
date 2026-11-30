@@ -176,8 +176,8 @@ CREATE TABLE Desplazamientos (
     CONSTRAINT fk_desplazamientos_visita FOREIGN KEY (oid_Visita)
         REFERENCES Visitas (oid_Visita) ON UPDATE CASCADE ON DELETE CASCADE,
     CONSTRAINT ch_desplazamientos_tramo CHECK (
-        (Origen IS NULL AND Destino IS NULL AND Km IS NULL) OR
-        (Origen IS NOT NULL AND Destino IS NOT NULL AND Km >= 0)),
+        (Origen IS NULL AND Km IS NULL) OR
+        (Origen IS NOT NULL AND Km >= 0)),
     CONSTRAINT ch_desplazamientos_horas CHECK (HoraSalida < HoraLlegadaDomicilio)
 );
 
