@@ -57,7 +57,7 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM Visitas
                     WHERE oid_Visita = NEW.oid_Visita AND Estado = 'Finalizada') THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'El informe solo puede asociarse a una visita Finalizada';
+            SET MESSAGE_TEXT = 'RN-06: El informe solo puede asociarse a una visita Finalizada';
     END IF;
 END//
 
@@ -67,7 +67,7 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM Visitas
                     WHERE oid_Visita = NEW.oid_Visita AND Estado = 'Finalizada') THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'El informe solo puede asociarse a una visita Finalizada';
+            SET MESSAGE_TEXT = 'RN-06: El informe solo puede asociarse a una visita Finalizada';
     END IF;
 END//
 
