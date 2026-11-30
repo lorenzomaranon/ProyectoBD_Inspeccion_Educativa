@@ -51,7 +51,7 @@ BEGIN
 END//
 
 -- RN-06 (parte Desplazamiento): solo hay desplazamiento si la visita está Finalizada.
--- R-08: HoraLlegadaDomicilio solo en el ÚLTIMO desplazamiento del día del inspector.
+-- RN-12: HoraLlegadaDomicilio solo en el ÚLTIMO desplazamiento del día del inspector.
 CREATE PROCEDURE comprobarDesplazamiento(IN pVisita SMALLINT, IN pLlegada TIME)
 BEGIN
     DECLARE vEstado VARCHAR(20);
@@ -80,7 +80,7 @@ BEGIN
                 OR (d.HoraLlegadaDomicilio IS NOT NULL AND v.HoraInicio < vInicio))
     ) THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'R-08: HoraLlegadaDomicilio solo en el ultimo desplazamiento del dia';
+            SET MESSAGE_TEXT = 'RN-12: HoraLlegadaDomicilio solo en el ultimo desplazamiento del dia';
     END IF;
 END//
 
