@@ -205,7 +205,7 @@ DELIMITER ;
 -- Solo cuentan las que tienen prioridad. Sin ninguna, el centro es 'baja'.
 DELIMITER //
 CREATE OR REPLACE FUNCTION fPrioridadCentro(pCentro INT)
-RETURNS ENUM('baja', 'media', 'alta', 'urgente')
+RETURNS VARCHAR(10)
 READS SQL DATA
 BEGIN
     DECLARE vMedia DECIMAL(6,4);
