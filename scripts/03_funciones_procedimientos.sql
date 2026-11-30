@@ -50,7 +50,7 @@ BEGIN
     END IF;
 END//
 
--- R-01 (parte Desplazamiento): solo hay desplazamiento si la visita está Finalizada.
+-- RN-06 (parte Desplazamiento): solo hay desplazamiento si la visita está Finalizada.
 -- R-08: HoraLlegadaDomicilio solo en el ÚLTIMO desplazamiento del día del inspector.
 CREATE PROCEDURE comprobarDesplazamiento(IN pVisita SMALLINT, IN pLlegada TIME)
 BEGIN
