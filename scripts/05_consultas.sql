@@ -32,7 +32,7 @@ SELECT v.Fecha, c.Nombre AS Centro, i.Prioridad, i.Observacion,
  WHERE i.Prioridad = 'Alta' OR i.Prioridad = 'Urgente'
  ORDER BY i.Prioridad DESC, v.Fecha DESC;
 
---Carga de trabajo de cada inspector.
+-- Carga de trabajo de cada inspector.
 --      Mostrar: nombre y apellidos del inspector, número de visitas, número
 --        de tareas y total de actividades.
 --      Condiciones: aparecen todos los inspectores, también con 0
