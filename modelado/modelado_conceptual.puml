@@ -42,7 +42,7 @@ end note
 note as RN05
   RN-05: El sistema debe evitar que un inspector pueda tener
   en su calendario dos actividades que coincidan en fecha y
-  hora de manera total o parcial.
+  hora de manera total o parcial. Tampoco pueden coincidir citas.
 end note
 
 note as RN06
