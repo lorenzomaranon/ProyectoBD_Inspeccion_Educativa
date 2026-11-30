@@ -45,14 +45,14 @@ Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.0.2: **20 de 
 | 1.17 | Sistema | Genera la dieta del segundo; se envía Almuerzo = falso a propósito (debe aceptarse) | El disparador ignora el valor y calcula Almuerzo = verdadero | RN-02 | OK |
 | 1.18 | Sistema | Comprueba el plus de almuerzo (comprobación) | 16:00 es posterior a las 15:00 | RN-02 | OK |
 | 1.19 | Lucía | Rellena el informe de la segunda visita (debe aceptarse) | `Informes` (`i2`), prioridad alta | RI-17 | OK |
-| 1.20 | Carmen | Consulta el importe del día (comprobación) | (15 + 9) km x 0,24 + 20 = 25,76 euros. No existe la función `fImporteDieta` que cita la memoria: el escenario calcula el importe con una consulta | RN-01, RC-01 | OK |
+| 1.20 | Carmen | Consulta el importe del día (comprobación) | (15 + 9) km x 0,24 + 20 = 25,76 euros, calculado con la función `fImporteDieta` | RN-01, RC-01 | OK |
 | 1.21 | Sistema | Actualiza la prioridad del CEIP Las Salinas (comprobación) | Su único informe es alto: debería pasar de baja a alta. No existen la función `fPrioridadCentro` ni los triggers que cita la memoria | RN-03, RC-17 | **FALLA** (obtenido: baja) |
 
 ## 5. Problemas detectados en un caso real
 
 - **La vuelta a Cádiz no se paga.** El glosario define el Centro de Cádiz como el punto desde el que se miden los km de ida y vuelta, pero RN-01 solo suma los km de Cádiz al primer centro y los tramos entre centros. El regreso desde Las Salinas (16 km) no se cuenta: con RN-01 se pagan 25,76 euros; con el glosario serían 29,60 euros ((15 + 9 + 16) x 0,24 + 20). Hay que decidir cuál de los dos es correcto.
 - **Origen es texto libre.** Se puede escribir como origen un centro que no existe o que no es el de la visita anterior.
-- **Curso no tiene fechas de inicio y fin** ni asociación con Desplazamiento, así que la consulta del importe fija el curso a mano.
+- **Curso no tiene fechas de inicio y fin** ni asociación con Desplazamiento, así que `fImporteDieta` deduce el curso de la fecha de la visita, suponiendo que empieza en septiembre.
 - **Una visita que se alarga no puede registrar su hora real** si pisa la siguiente: cumple RN-05, pero antes hay que mover la segunda actividad.
 
 ## 6. Cómo ejecutarlo

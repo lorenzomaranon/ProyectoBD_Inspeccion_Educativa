@@ -32,6 +32,7 @@ DROP TRIGGER IF EXISTS trDAPDiasUpd;
 DROP TRIGGER IF EXISTS trCursosDiasTotales;
 DROP PROCEDURE IF EXISTS comprobarDesplazamiento;
 DROP PROCEDURE IF EXISTS comprobarDiasSolicitados;
+DROP FUNCTION IF EXISTS fImporteDieta;
 
 DROP TRIGGER IF EXISTS trCitasTutelasIns;
 DROP TRIGGER IF EXISTS trCitasTutelasUpd;

@@ -44,7 +44,7 @@ El script fija la fecha actual en el 30-11-2026 con `SET timestamp`, de modo que
 | 2.16 | Sistema | Comprueba el plus con llegada a las 14:40 (comprobación) | Sin plus | RN-02 | OK |
 | 2.17 | Javier | Corrige la hora de llegada a las 15:20 (debe aceptarse) | El disparador recalcula la dieta | RN-02 | OK |
 | 2.18 | Sistema | Comprueba el plus tras la corrección (comprobación) | Almuerzo pasa a verdadero | RN-02 | OK |
-| 2.19 | Carmen | Consulta el importe (comprobación) | 65 km x 0,24 + 20 = 35,60 euros. No existe la función `fImporteDieta` que cita la memoria: el escenario calcula el importe con una consulta | RN-01, RC-01 | OK |
+| 2.19 | Carmen | Consulta el importe (comprobación) | 65 km x 0,24 + 20 = 35,60 euros, calculado con la función `fImporteDieta` | RN-01, RC-01 | OK |
 | 2.20 | Javier | Escribe el informe con prioridad alta (debe aceptarse) | Nueva fila en `Informes` | RI-17 | OK |
 | 2.21 | Sistema | Actualiza la prioridad del instituto (comprobación) | Media de urgente (4), alta (3) y alta (3) = 3,33, es decir, alta. No existen la función `fPrioridadCentro` ni los triggers que cita la memoria | RN-03, RC-17 | **FALLA** (obtenido: baja) |
 | 2.22 | Marta | Consulta el estado de su cita (comprobación) | Concertada | RC-14 | OK |

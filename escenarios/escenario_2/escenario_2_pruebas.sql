@@ -132,13 +132,8 @@ CALL comprobar('2.18', 'RN-02', 'Comprueba el plus tras la corrección', '1',
 
 -- 2.19 Carmen: Consulta el importe
 CALL comprobar('2.19', 'RN-01, RC-01', 'Consulta el importe', '35.60',
-  (SELECT CAST(SUM(COALESCE(d.Km, c.KmDesdeCadiz) * cu.TarifaKm + IF(di.Almuerzo, cu.PlusAlmuerzo, 0)) AS DECIMAL(8,2))
-    FROM Visitas v
-    JOIN CentrosEducativos c ON c.Identificacion = v.Centro
-    JOIN Desplazamientos d ON d.oid_Visita = v.oid_Visita
-    JOIN Dietas di ON di.oid_Visita = d.oid_Visita
-    JOIN Cursos cu ON cu.Nombre = '2026-27'
-   WHERE v.Responsable = 2 AND v.Fecha = '2026-12-11'));
+  (SELECT SUM(fImporteDieta(oid_Visita)) FROM Visitas
+    WHERE Responsable = 2 AND Fecha = '2026-12-11'));
 
 -- 2.20 Javier: Escribe el informe con prioridad alta
 CALL probar('2.20', 'RI-17', 'Escribe el informe con prioridad alta', FALSE,

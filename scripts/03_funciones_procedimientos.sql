@@ -126,3 +126,51 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
+
+-- RN-01: importe de la dieta de un desplazamiento.
+--  * Origen NULL (primer desplazamiento, sale de Cadiz): usa KmDesdeCadiz del
+--    centro de la visita madre.
+--  * Origen NOT NULL: usa Km del tramo.
+--  Importe = km * TarifaKm + PlusAlmuerzo (si Almuerzo es verdadero).
+-- El curso se deduce de la fecha de la visita (empieza en septiembre:
+-- 2026-12-09 -> '2026-27'). Devuelve NULL si no hay desplazamiento o curso.
+DELIMITER //
+CREATE OR REPLACE FUNCTION fImporteDieta(pVisita SMALLINT)
+RETURNS DECIMAL(8,2)
+READS SQL DATA
+BEGIN
+    DECLARE vKm REAL;
+    DECLARE vAlmuerzo BOOLEAN;
+    DECLARE vFecha DATE;
+    DECLARE vCurso VARCHAR(7);
+    DECLARE vTarifa REAL;
+    DECLARE vPlus REAL;
+
+    SELECT IF(d.Origen IS NULL, c.KmDesdeCadiz, d.Km),
+           COALESCE(di.Almuerzo, FALSE),
+           v.Fecha
+      INTO vKm, vAlmuerzo, vFecha
+      FROM Desplazamientos d
+      JOIN Visitas v ON v.oid_Visita = d.oid_Visita
+      JOIN CentrosEducativos c ON c.Identificacion = v.Centro
+      LEFT JOIN Dietas di ON di.oid_Visita = d.oid_Visita
+     WHERE d.oid_Visita = pVisita;
+
+    IF vKm IS NULL OR vFecha IS NULL THEN
+        RETURN NULL;
+    END IF;
+
+    SET vCurso = IF(MONTH(vFecha) >= 9,
+        CONCAT(YEAR(vFecha), '-', LPAD(MOD(YEAR(vFecha) + 1, 100), 2, '0')),
+        CONCAT(YEAR(vFecha) - 1, '-', LPAD(MOD(YEAR(vFecha), 100), 2, '0')));
+
+    SELECT TarifaKm, PlusAlmuerzo INTO vTarifa, vPlus
+      FROM Cursos WHERE Nombre = vCurso;
+
+    IF vTarifa IS NULL THEN
+        RETURN NULL;
+    END IF;
+
+    RETURN vKm * vTarifa + IF(vAlmuerzo, vPlus, 0);
+END//
+DELIMITER ;

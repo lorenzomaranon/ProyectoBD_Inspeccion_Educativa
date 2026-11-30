@@ -124,13 +124,8 @@ CALL probar('1.19', 'RI-17', 'Rellena el informe de la segunda visita', FALSE,
 
 -- 1.20 Carmen: Consulta el importe del día
 CALL comprobar('1.20', 'RN-01, RC-01', 'Consulta el importe del día', '25.76',
-  (SELECT CAST(SUM(COALESCE(d.Km, c.KmDesdeCadiz) * cu.TarifaKm + IF(di.Almuerzo, cu.PlusAlmuerzo, 0)) AS DECIMAL(8,2))
-    FROM Visitas v
-    JOIN CentrosEducativos c ON c.Identificacion = v.Centro
-    JOIN Desplazamientos d ON d.oid_Visita = v.oid_Visita
-    JOIN Dietas di ON di.oid_Visita = d.oid_Visita
-    JOIN Cursos cu ON cu.Nombre = '2026-27'
-   WHERE v.Responsable = 2 AND v.Fecha = '2026-12-09'));
+  (SELECT SUM(fImporteDieta(oid_Visita)) FROM Visitas
+    WHERE Responsable = 2 AND Fecha = '2026-12-09'));
 
 -- 1.21 Sistema: Actualiza la prioridad del CEIP Las Salinas
 CALL comprobar('1.21', 'RN-03, RC-17', 'Actualiza la prioridad del CEIP Las Salinas', 'alta',
