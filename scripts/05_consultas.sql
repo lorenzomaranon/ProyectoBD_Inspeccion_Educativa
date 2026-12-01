@@ -287,15 +287,6 @@ SELECT P.Nombre, P.Apellidos, COUNT(*) AS NumAlumnos
 HAVING COUNT(*) > 1
  ORDER BY NumAlumnos DESC;
 
--- 3.7. Alumnos sin ningún tutor legal registrado.
---      Mostrar: nombre y apellidos del alumno.
---      Condiciones: el alumno no aparece en Tutelas.
-
-SELECT P.Nombre, P.Apellidos
-  FROM Alumnos A
-  JOIN Personas P ON P.oid_Persona = A.oid_Persona
- WHERE A.oid_Persona NOT IN (SELECT Alumno FROM Tutelas);
-
 -- 3.8. Profesores que también son tutores legales.
 --      Mostrar: nombre, apellidos y DNI.
 --      Condiciones: la persona está a la vez en Profesores y en TutoresLegales.
