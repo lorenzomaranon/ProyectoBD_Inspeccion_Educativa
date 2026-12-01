@@ -2,7 +2,7 @@ USE inspeccion_educativa;
 
 -- Consultas sobre Visita, Tarea, Informe o Actividad:
 
--- Visitas finalizadas que todavía no tienen informe.
+-- 1. Visitas finalizadas que todavía no tienen informe.
 --      Mostrar: número de visita, fecha, nombre del centro y nombre y
 --      apellidos del inspector responsable.
 --      Condiciones: estado 'Finalizada' y sin fila en Informes.
@@ -15,7 +15,7 @@ JOIN Personas p ON p.oid_persona = v.Responsable
 LEFT JOIN Informes i ON i.oid_Visita = v.oid_Visita -- LEFT para coger tmb las visitas que no tengan informe, que se rellena con NULL
 WHERE v.Estado = 'Finalizada' AND i.oid_Visita IS NULL;
 
--- Informes graves, con el centro visitado y el inspector que hizo la visita.
+-- 2. Informes graves, con el centro visitado y el inspector que hizo la visita.
 --      Mostrar: fecha de la visita, nombre del centro, prioridad del
 --        informe, observación y nombre y apellidos del inspector responsable.
 --      Condiciones: prioridad del informe 'alta' o 'urgente'.
@@ -31,7 +31,7 @@ SELECT v.Fecha, c.Nombre AS Centro, i.Prioridad, i.Observacion,
  WHERE i.Prioridad = 'Alta' OR i.Prioridad = 'Urgente'
  ORDER BY i.Prioridad DESC, v.Fecha DESC;
 
--- Carga de trabajo de cada inspector.
+-- 3. Carga de trabajo de cada inspector.
 --      Mostrar: nombre y apellidos del inspector, número de visitas, número
 --        de tareas y total de actividades.
 --      Condiciones: aparecen todos los inspectores, también con 0
@@ -49,7 +49,7 @@ SELECT p.Nombre, p.Apellidos,
  GROUP BY i.oid_Persona
  ORDER BY Carga DESC;
 
--- Actividades de cada inspector en noviembre de 2026.
+-- 4. Actividades de cada inspector en noviembre de 2026.
 --      Mostrar: identificador del inspector y número de actividades.
 --      Condiciones: visitas 'Finalizada' y tareas con fecha entre el 1 y el
 --        30 de noviembre de 2026.
@@ -63,7 +63,7 @@ WHERE a.Fecha >= '2026-11-01' AND a.Fecha <= '2026-11-30'
 GROUP BY a.Responsable
 ORDER BY Actividades DESC;
 
--- Centros prioritarios que no tienen ninguna visita programada.
+-- 5 Centros prioritarios que no tienen ninguna visita programada.
 --      Mostrar: nombre del centro, prioridad del centro y nombre de su zona.
 --      Condiciones: prioridad 'alta' o 'urgente' y sin ninguna visita
 --        'Pendiente', sea cual sea su fecha.
@@ -76,7 +76,7 @@ LEFT JOIN Visitas v ON v.Centro = c.Identificacion AND v.Estado = 'Pendiente' --
 WHERE c.Prioridad IN ('alta', 'urgente') AND v.oid_Visita IS NULL
 ORDER BY c.Prioridad DESC;
 
--- Centros desatendidos a 29 de noviembre de 2026.
+-- 6. Centros desatendidos a 29 de noviembre de 2026.
 --      Mostrar: nombre del centro, fecha de la última visita finalizada y
 --        días transcurridos desde ella.
 --      Condiciones: centros sin ninguna visita 'Finalizada' o cuya última
@@ -89,7 +89,7 @@ LEFT JOIN Visitas v ON v.Centro = c.Identificacion AND v.Estado = 'Finalizada'
 GROUP BY c.Identificacion, c.Nombre
 HAVING MAX(v.Fecha) IS NULL OR DATEDIFF('2026-11-29', MAX(v.Fecha)) > 30;
 
--- Inspectores que han visitado todos los centros de su zona.
+-- 7. Inspectores que han visitado todos los centros de su zona.
 --      Mostrar: nombre y apellidos del inspector.
 --      Condiciones: debe ser responsable de al menos una visita
 --        'Finalizada' a cada centro de su zona.
@@ -102,7 +102,7 @@ LEFT JOIN Visitas v ON v.Centro = c.Identificacion AND v.Responsable = i.oid_Per
 GROUP BY i.oid_Persona, p.Nombre, p.Apellidos
 HAVING COUNT(DISTINCT v.Centro) = COUNT(DISTINCT c.Identificacion); -- centros visitados = centros de la zona
 
--- Parejas de inspectores que han visitado un mismo centro.
+-- 8. Parejas de inspectores que han visitado un mismo centro.
 --      Mostrar: nombre del centro e identificadores de los dos inspectores.
 --      Condiciones: ambos son responsables de visitas 'Finalizada' a ese
 --        centro; cada pareja sale una sola vez por centro.
@@ -113,7 +113,7 @@ JOIN Visitas b ON a.Centro = b.Centro AND a.Responsable < b.Responsable -- el < 
 JOIN CentrosEducativos c ON c.Identificacion = a.Centro
 WHERE a.Estado = 'Finalizada' AND b.Estado = 'Finalizada';
 
--- Número de informes de cada prioridad en cada zona.
+-- 9. Número de informes de cada prioridad en cada zona.
 --      Mostrar: nombre de la zona, prioridad y número de informes.
 --      Condiciones: solo informes con prioridad. Aparecen las combinaciones
 --        de zona y prioridad que tengan algún informe.
@@ -128,7 +128,7 @@ WHERE i.Prioridad IS NOT NULL
 GROUP BY z.Codigo, z.Nombre, i.Prioridad
 ORDER BY z.Nombre, i.Prioridad;
 
--- Tiempo entre visitas consecutivas a un mismo centro.
+-- 10. Tiempo entre visitas consecutivas a un mismo centro.
 --      Mostrar: nombre del centro, fecha de la visita y días desde la
 --        visita anterior a ese centro (NULL en la primera).
 --      Condiciones: solo visitas 'Finalizada'.
@@ -142,7 +142,7 @@ WHERE v.Estado = 'Finalizada'
 GROUP BY v.oid_Visita, c.Nombre, v.Fecha
 ORDER BY c.Nombre, v.Fecha;
 
--- Centros cuyos informes son, de media, graves.
+-- 11. Centros cuyos informes son, de media, graves.
 --      Mostrar: nombre del centro, número de informes con prioridad y
 --        prioridad media (baja = 1, media = 2, alta = 3, urgente = 4).
 --      Condiciones: solo informes con prioridad; media igual o superior a 3.
@@ -155,6 +155,7 @@ JOIN CentrosEducativos c ON c.Identificacion = v.Centro
 WHERE i.Prioridad IS NOT NULL
 GROUP BY c.Identificacion, c.Nombre
 HAVING AVG(i.Prioridad + 0) >= 3;
+
 -- Consultas sobre Desplazamientos y Dietas:
 
 -- Liquidación de dietas de cada inspector en noviembre de 2026.
