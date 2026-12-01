@@ -287,7 +287,7 @@ SELECT P.Nombre, P.Apellidos, COUNT(*) AS NumAlumnos
 HAVING COUNT(*) > 1
  ORDER BY NumAlumnos DESC;
 
--- 3.8. Profesores que también son tutores legales.
+-- 3.7. Profesores que también son tutores legales.
 --      Mostrar: nombre, apellidos y DNI.
 --      Condiciones: la persona está a la vez en Profesores y en TutoresLegales.
 --      Orden: por apellidos.
@@ -298,7 +298,7 @@ SELECT P.Nombre, P.Apellidos, P.DNI
   JOIN Personas P ON P.oid_Persona = PR.oid_Persona
  ORDER BY P.Apellidos;
 
--- 3.9. Profesores de los centros de una zona.
+-- 3.8. Profesores de los centros de una zona.
 --      Mostrar: nombre y apellidos del profesor y nombre del centro.
 --      Condiciones: el centro es de la zona con código 1.
 --      Orden: por centro y por apellidos.
@@ -310,7 +310,7 @@ SELECT P.Nombre, P.Apellidos, C.Nombre AS Centro
  WHERE C.Zona = 1
  ORDER BY C.Nombre, P.Apellidos;
 
--- 3.10. Inspectores que no tienen ninguna visita asignada.
+-- 3.9. Inspectores que no tienen ninguna visita asignada.
 --      Mostrar: nombre y apellidos del inspector y nombre de su zona.
 --      Condiciones: no aparece como Responsable en ninguna visita.
 --      Orden: por zona y por apellidos.
