@@ -50,7 +50,7 @@ Resultado de ejecutar los scripts del repositorio sobre MariaDB 13.1: **los 21 p
 
 ## 5. Problemas detectados en un caso real
 
-- **La vuelta a Cádiz no se paga.** El glosario define el Centro de Cádiz como el punto desde el que se miden los km de ida y vuelta, pero RN-01 solo suma los km de Cádiz al primer centro y los tramos entre centros. El regreso desde Las Salinas (16 km) no se cuenta: con RN-01 se pagan 25,76 euros; con el glosario serían 29,60 euros ((15 + 9 + 16) x 0,24 + 20). Hay que decidir cuál de los dos es correcto.
+- **La vuelta a Cádiz no se paga.** El glosario define el Centro de Cádiz como el punto desde el que se miden los km de ida y vuelta, pero RN-01 solo suma los km de Cádiz al primer centro y los tramos entre centros. El regreso desde Las Salinas (16 km) no se cuenta: con RN-01 se pagan 25,76 euros; con el glosario serían 29,60 euros ((15 + 9 + 16) x 0,24 + 20).
 - **Origen es texto libre.** Se puede escribir como origen un centro que no existe o que no es el de la visita anterior.
 - **Curso no tiene fechas de inicio y fin** ni asociación con Desplazamiento, así que `fImporteDieta` deduce el curso de la fecha de la visita, suponiendo que empieza en septiembre.
 - **Una visita que se alarga no puede registrar su hora real** si pisa la siguiente: cumple RN-05, pero antes hay que mover la segunda actividad.
