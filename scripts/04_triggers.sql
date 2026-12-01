@@ -323,6 +323,16 @@ BEGIN
     END IF;
 END//
 
+-- Al borrar una visita, su informe se borra en cascada (ON DELETE CASCADE), pero
+-- en MariaDB las acciones de las claves ajenas no disparan los triggers de la
+-- tabla hija: trInformesPrioridadDel no se ejecuta. Se recalcula aqui; en un
+-- AFTER DELETE el informe ya se ha borrado.
+CREATE TRIGGER trVisitasPrioridadDel AFTER DELETE ON Visitas
+FOR EACH ROW
+BEGIN
+    CALL actualizarPrioridadCentro(OLD.Centro);
+END//
+
 -- Si un alumno cambia de centro, sus citas pasan al otro centro.
 CREATE TRIGGER trAlumnosPrioridadCentro AFTER UPDATE ON Alumnos
 FOR EACH ROW

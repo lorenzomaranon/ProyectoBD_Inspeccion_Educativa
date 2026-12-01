@@ -58,6 +58,7 @@ DROP TRIGGER IF EXISTS trInformesPrioridadIns;
 DROP TRIGGER IF EXISTS trInformesPrioridadUpd;
 DROP TRIGGER IF EXISTS trInformesPrioridadDel;
 DROP TRIGGER IF EXISTS trVisitasPrioridadCentro;
+DROP TRIGGER IF EXISTS trVisitasPrioridadDel;
 DROP TRIGGER IF EXISTS trAlumnosPrioridadCentro;
 DROP PROCEDURE IF EXISTS actualizarPrioridadCentro;
 DROP FUNCTION IF EXISTS fPrioridadCentro;

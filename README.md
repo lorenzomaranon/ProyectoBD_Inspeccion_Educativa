@@ -81,7 +81,7 @@ SHOW PROCEDURE STATUS WHERE Db = 'inspeccion_educativa';
 SHOW FUNCTION STATUS WHERE Db = 'inspeccion_educativa';
 ```
 
-Deben aparecer **19 tablas**, la secuencia `seqActividad`, **42 disparadores**, **8 procedimientos** y **2 funciones**.
+Deben aparecer **19 tablas**, la secuencia `seqActividad`, **43 disparadores**, **8 procedimientos** y **2 funciones**.
 
 ## Escenarios de prueba
 

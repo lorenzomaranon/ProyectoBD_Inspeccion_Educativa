@@ -167,6 +167,16 @@ VALUES ('2027-03-01', 'Prueba 1', 'Anotación de pruebas', 'alta', 9002, 902),
        ('2027-03-02', 'Prueba 2', 'Anotación de pruebas', 'baja', 9002, 902);
 CALL pruebaValor('RN-03', 'Centro con una anotación alta y otra baja: prioridad media',
     (SELECT Prioridad FROM CentrosEducativos WHERE Identificacion = 902), 'media');
+-- Un informe 'urgente' (4) sube la media a 2,67 = 'alta'. Al borrar la visita,
+-- su informe se borra en cascada y la prioridad debe volver a 'media'.
+INSERT INTO Visitas (oid_Visita, Fecha, HoraInicio, HoraFin, Estado, Responsable, Jefe, Centro)
+VALUES (32005, '2027-03-20', '09:00', '10:00', 'Finalizada', 9002, @jefe, 902);
+INSERT INTO Informes (oid_Visita, Prioridad, Observacion) VALUES (32005, 'urgente', 'Informe de pruebas');
+CALL pruebaValor('RN-03', 'Se añade un informe urgente: prioridad alta',
+    (SELECT Prioridad FROM CentrosEducativos WHERE Identificacion = 902), 'alta');
+DELETE FROM Visitas WHERE oid_Visita = 32005;
+CALL pruebaValor('RN-03', 'Se borra la visita (informe en cascada): vuelve a media',
+    (SELECT Prioridad FROM CentrosEducativos WHERE Identificacion = 902), 'media');
 
 -- =====================================================================
 -- RN-04 · La fecha de una cita no puede ser pasada
