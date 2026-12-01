@@ -450,18 +450,15 @@ HAVING COUNT(*) > (SELECT AVG(Total)                     -- media de anotaciones
                          GROUP BY Centro) AS PorCentro)
 ORDER BY Anotaciones DESC;
 
--- 9. Vista con las estadísticas de cada zona.
---      La vista guarda, para cada zona, su número de centros y su número de
---      anotaciones (las zonas sin centros o sin anotaciones también aparecen).
+-- 9. Número de citas según su procedencia.
+--      Mostrar: procedencia y número de citas.
+--      Condiciones: se cuentan todas las citas, sea cual sea su estado.
+--      Orden: de más a menos citas.
 
-CREATE OR REPLACE VIEW vEstadisticasZona AS
-SELECT z.Codigo, z.Nombre AS Zona,
-       COUNT(DISTINCT c.Identificacion) AS NumCentros,   -- DISTINCT: cada centro se repite una vez por anotación
-       COUNT(a.oid_Anotacion) AS NumAnotaciones
-FROM Zonas z
-LEFT JOIN CentrosEducativos c ON c.Zona = z.Codigo
-LEFT JOIN Anotaciones a ON a.Centro = c.Identificacion
-GROUP BY z.Codigo, z.Nombre;
+SELECT Procedencia, COUNT(*) AS NumCitas
+FROM Citas
+GROUP BY Procedencia
+ORDER BY NumCitas DESC;
 
 -- 10. Zona con más anotaciones (usando la vista anterior).
 --      Mostrar: nombre de la zona, número de centros y número de anotaciones.
