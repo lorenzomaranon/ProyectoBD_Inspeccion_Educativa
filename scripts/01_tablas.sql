@@ -146,10 +146,10 @@ CREATE TABLE Visitas (
 
 CREATE TABLE Informes (
     oid_Visita SMALLINT PRIMARY KEY,
-    Prioridad ENUM('baja', 'media', 'alta', 'urgente'),
+    Prioridad ENUM('baja', 'media', 'alta', 'urgente') NOT NULL,
     Observacion TEXT,
 
-    FOREIGN KEY (oid_Visita) REFERENCES Visitas(oid_Visita)
+    FOREIGN KEY (oid_Visita) REFERENCES Visitas(oid_Visita) ON DELETE CASCADE
 );
 
 CREATE TABLE Tareas (
