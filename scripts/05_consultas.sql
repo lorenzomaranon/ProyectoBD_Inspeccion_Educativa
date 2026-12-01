@@ -17,8 +17,7 @@ WHERE v.Estado = 'Finalizada' AND i.oid_Visita IS NULL;
 
 -- Informes graves, con el centro visitado y el inspector que hizo la visita.
 --      Mostrar: fecha de la visita, nombre del centro, prioridad del
---        informe, observación y nombre completo del inspector responsable
---        (en una sola columna).
+--        informe, observación y nombre y apellidos del inspector responsable.
 --      Condiciones: prioridad del informe 'alta' o 'urgente'.
 --      Orden: primero los urgentes y, dentro de cada prioridad, de la fecha
 --        más reciente a la más antigua.

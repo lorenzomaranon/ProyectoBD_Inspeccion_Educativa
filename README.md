@@ -15,7 +15,7 @@ Base de datos en MariaDB para gestionar centros educativos y zonas, personas, ci
 
 ## Obtener los ficheros
 
-**Si has recibido el ZIP de la entrega**, descomprímelo. No hace falta git. Dentro encontrarás este fichero (`readme.md`) y la carpeta `scripts/` con los scripts. Todas las rutas de este documento son relativas a la carpeta donde lo hayas descomprimido.
+**Si has recibido el ZIP de la entrega**, descomprímelo. No hace falta git. Dentro encontrarás este fichero (`README.md`) y la carpeta `scripts/` con los scripts. Todas las rutas de este documento son relativas a la carpeta donde lo hayas descomprimido.
 
 **Si trabajas con el repositorio**, clónalo:
 
@@ -31,11 +31,14 @@ cd ProyectoBD_Inspeccion_Educativa
 | 1 | `scripts/00_crear_bd.sql` | Crea la base de datos `inspeccion_educativa` y borra los objetos anteriores |
 | 2 | `scripts/01_tablas.sql` | Tablas, secuencia y restricciones |
 | 3 | `scripts/02_poblar_inserts.sql` | Datos de prueba |
-| 4 | `scripts/03_funciones_procedimientos.sql` | Procedimientos |
+| 4 | `scripts/03_funciones_procedimientos.sql` | Funciones y procedimientos |
 | 5 | `scripts/04_triggers.sql` | Disparadores de las reglas de negocio |
 | 6 | `scripts/05_consultas.sql` | Consultas |
+| 7 | `scripts/06_pruebas_reglas.sql` | Pruebas de las restricciones: cada regla con un caso que debe rechazarse y otro que debe aceptarse |
 
-> **Los datos (`02`) se cargan antes que los procedimientos (`03`) y los disparadores (`04`)**, así que los disparadores no validan los datos iniciales: solo comprueban lo que se inserte o modifique después. Si se cargaran los datos después de los disparadores, la regla RN-04 rechazaría las citas cuya fecha ya hubiera pasado (la primera es del 02-12-2026).
+> **Los datos (`02`) se cargan antes que las funciones y procedimientos (`03`) y los disparadores (`04`)**, así que los disparadores no validan los datos iniciales: solo comprueban lo que se inserte o modifique después. Los datos de `02` ya cumplen las reglas de negocio.
+
+> `06_pruebas_reglas.sql` no modifica los datos: crea sus propios datos de prueba dentro de una transacción, deshace todo con `ROLLBACK` al terminar y muestra una tabla con el resultado de cada prueba (todas deben salir `OK`).
 
 > Para volver a empezar, ejecuta de nuevo todos los pasos desde el 1. **Se perderán los datos existentes.**
 
@@ -65,6 +68,7 @@ source 02_poblar_inserts.sql
 source 03_funciones_procedimientos.sql
 source 04_triggers.sql
 source 05_consultas.sql
+source 06_pruebas_reglas.sql
 ```
 
 ## Comprobar la instalación
@@ -74,9 +78,10 @@ USE inspeccion_educativa;
 SHOW FULL TABLES;
 SHOW TRIGGERS;
 SHOW PROCEDURE STATUS WHERE Db = 'inspeccion_educativa';
+SHOW FUNCTION STATUS WHERE Db = 'inspeccion_educativa';
 ```
 
-Deben aparecer **19 tablas**, la secuencia `seqActividad`, **25 disparadores** y **6 procedimientos**.
+Deben aparecer **19 tablas**, la secuencia `seqActividad`, **42 disparadores**, **8 procedimientos** y **2 funciones**.
 
 ## Escenarios de prueba
 
@@ -111,7 +116,6 @@ Para el otro escenario, repite los cuatro primeros `source` y cambia la última 
 | `Access denied` | Revisa el usuario, la contraseña y sus permisos |
 | `Table ... doesn't exist` | Se ha saltado un script o ha fallado uno anterior. Empieza desde el paso 1 |
 | `... already exists` | Ejecuta primero `00_crear_bd.sql` |
-| `RN-04: no se puede concertar una cita anterior...` al cargar los datos | Se ha cargado `02` después de `04`. Empieza desde el paso 1 y sigue el orden de la tabla |
 | `Duplicate entry` al ejecutar un escenario | Se ha cargado `02_poblar_inserts.sql`. Ejecuta `00`, `01`, `03`, `04` y el escenario, sin `02` |
 | Error de sintaxis cerca de `DELIMITER` | Usa HeidiSQL o el cliente `mariadb`; `DELIMITER` es un comando del cliente |
 | Tildes o eñes mal escritas | Usa la codificación `utf8mb4` / UTF-8 |
@@ -126,8 +130,8 @@ ProyectoBD_Inspeccion_Educativa/
 │   ├── escenario_1/     # Situacion.md, diagramas (.puml y .png) y script de pruebas
 │   └── escenario_2/
 ├── modelado/            # Modelos conceptual y relacional (.puml)
-├── scripts/             # Scripts SQL (00 a 05)
-└── readme.md
+├── scripts/             # Scripts SQL (00 a 06)
+└── README.md
 ```
 
 ## Equipo
