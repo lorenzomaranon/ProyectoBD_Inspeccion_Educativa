@@ -331,3 +331,143 @@ SELECT P.Nombre, P.Apellidos, Z.Nombre AS Zona
   LEFT JOIN Visitas V ON V.Responsable = I.oid_Persona   -- LEFT: si no tiene visitas, V sale a NULL
  WHERE V.oid_Visita IS NULL
  ORDER BY Z.Nombre, P.Apellidos;
+
+
+-- Consultas sobre Zona, Centro Educativo, Cita y Anotación:
+-- ----------------------------------------------------------- --
+
+-- 1. Citas pendientes de revisión.
+--      Mostrar: número de solicitud, título, procedencia, nombre y apellidos
+--        del tutor que la solicita y del alumno sobre el que trata.
+--      Condiciones: estado 'PendienteDeRevision'.
+--      Orden: por número de solicitud.
+
+SELECT c.Num_solicitud, c.Titulo, c.Procedencia,
+       pt.Nombre AS NombreTutor, pt.Apellidos AS ApellidosTutor,
+       pa.Nombre AS NombreAlumno, pa.Apellidos AS ApellidosAlumno
+FROM Citas c
+JOIN Personas pt ON pt.oid_Persona = c.Tutor    -- Personas aparece dos veces: una para el tutor...
+JOIN Personas pa ON pa.oid_Persona = c.Alumno   -- ...y otra para el alumno
+WHERE c.Estado = 'PendienteDeRevision'
+ORDER BY c.Num_solicitud;
+
+-- 2. Agenda de citas concertadas.
+--      Mostrar: fecha, hora, título de la cita, nombre y apellidos del inspector
+--        que la atiende, nombre del alumno y nombre de su centro.
+--      Condiciones: estado 'Concertada'.
+--      Orden: por fecha y hora.
+
+SELECT c.Fecha, c.Hora, c.Titulo,
+       pins.Nombre AS NombreInspector, pins.Apellidos AS ApellidosInspector,
+       pa.Nombre AS NombreAlumno, ce.Nombre AS Centro
+FROM Citas c
+JOIN Personas pins ON pins.oid_Persona = c.Inspector
+JOIN Personas pa ON pa.oid_Persona = c.Alumno
+JOIN Alumnos al ON al.oid_Persona = c.Alumno
+JOIN CentrosEducativos ce ON ce.Identificacion = al.Centro
+WHERE c.Estado = 'Concertada'
+ORDER BY c.Fecha, c.Hora;
+
+-- 3. Centros sin ninguna anotación.
+--      Mostrar: nombre del centro, nombre de su zona y su prioridad.
+--      Condiciones: el centro no tiene ninguna fila en Anotaciones.
+--      Orden: por nombre de zona y, dentro de la zona, por nombre del centro.
+
+SELECT c.Nombre AS Centro, z.Nombre AS Zona, c.Prioridad
+FROM CentrosEducativos c
+JOIN Zonas z ON z.Codigo = c.Zona
+WHERE NOT EXISTS (SELECT 1
+                  FROM Anotaciones a
+                  WHERE a.Centro = c.Identificacion)   -- engancha la subconsulta con el centro de fuera
+ORDER BY z.Nombre, c.Nombre;
+
+-- 4. Centros con alguna cita concertada de sus alumnos.
+--      Mostrar: nombre del centro y nombre de su zona.
+--      Condiciones: existe al menos una cita 'Concertada' sobre un alumno del centro.
+--      Orden: por nombre del centro.
+
+SELECT c.Nombre AS Centro, z.Nombre AS Zona
+FROM CentrosEducativos c
+JOIN Zonas z ON z.Codigo = c.Zona
+WHERE EXISTS (SELECT 1
+              FROM Citas ci
+              JOIN Alumnos al ON al.oid_Persona = ci.Alumno
+              WHERE al.Centro = c.Identificacion       -- el alumno es del centro de fuera
+                AND ci.Estado = 'Concertada')
+ORDER BY c.Nombre;
+
+-- 5. Número de anotaciones de cada centro.
+--      Mostrar: nombre del centro, nombre de su zona y número de anotaciones.
+--      Condiciones: aparecen todos los centros, también los que tienen 0 anotaciones.
+--      Orden: de más a menos anotaciones y, a igualdad, por nombre del centro.
+
+SELECT c.Nombre AS Centro, z.Nombre AS Zona, COUNT(a.oid_Anotacion) AS Anotaciones
+FROM CentrosEducativos c
+JOIN Zonas z ON z.Codigo = c.Zona
+LEFT JOIN Anotaciones a ON a.Centro = c.Identificacion   -- LEFT para no perder los centros sin anotaciones
+GROUP BY c.Identificacion, c.Nombre, z.Nombre
+ORDER BY Anotaciones DESC, c.Nombre;                     -- COUNT de una columna no cuenta los NULL: sin anotaciones da 0
+
+-- 6. Centros con varias citas concertadas.
+--      Mostrar: nombre del centro y número de citas concertadas de sus alumnos.
+--      Condiciones: citas 'Concertada'; el centro tiene 2 o más.
+--      Orden: de más a menos citas.
+
+SELECT ce.Nombre AS Centro, COUNT(*) AS NumCitas
+FROM Citas c
+JOIN Alumnos al ON al.oid_Persona = c.Alumno
+JOIN CentrosEducativos ce ON ce.Identificacion = al.Centro
+WHERE c.Estado = 'Concertada'
+GROUP BY ce.Identificacion, ce.Nombre
+HAVING COUNT(*) >= 2                                     -- HAVING filtra grupos; WHERE filtra filas
+ORDER BY NumCitas DESC;
+
+-- 7. Zona con más centros.
+--      Mostrar: nombre de la zona y número de centros.
+--      Condiciones: la zona con más centros (si hay empate, salen todas las empatadas).
+
+SELECT z.Nombre AS Zona, COUNT(*) AS Centros
+FROM Zonas z
+JOIN CentrosEducativos c ON c.Zona = z.Codigo
+GROUP BY z.Codigo, z.Nombre
+HAVING COUNT(*) >= ALL (SELECT COUNT(*)                  -- mayor o igual que el número de centros de todas las zonas
+                        FROM CentrosEducativos
+                        GROUP BY Zona);
+
+-- 8. Centros con más anotaciones que la media.
+--      Mostrar: nombre del centro y número de anotaciones.
+--      Condiciones: más anotaciones que la media de anotaciones por centro
+--        (entre los centros que tienen alguna).
+--      Orden: de más a menos anotaciones.
+
+SELECT c.Nombre AS Centro, COUNT(*) AS Anotaciones
+FROM CentrosEducativos c
+JOIN Anotaciones a ON a.Centro = c.Identificacion
+GROUP BY c.Identificacion, c.Nombre
+HAVING COUNT(*) > (SELECT AVG(Total)                     -- media de anotaciones por centro
+                   FROM (SELECT COUNT(*) AS Total
+                         FROM Anotaciones
+                         GROUP BY Centro) AS PorCentro)
+ORDER BY Anotaciones DESC;
+
+-- 9. Vista con las estadísticas de cada zona.
+--      La vista guarda, para cada zona, su número de centros y su número de
+--      anotaciones (las zonas sin centros o sin anotaciones también aparecen).
+
+CREATE OR REPLACE VIEW vEstadisticasZona AS
+SELECT z.Codigo, z.Nombre AS Zona,
+       COUNT(DISTINCT c.Identificacion) AS NumCentros,   -- DISTINCT: cada centro se repite una vez por anotación
+       COUNT(a.oid_Anotacion) AS NumAnotaciones
+FROM Zonas z
+LEFT JOIN CentrosEducativos c ON c.Zona = z.Codigo
+LEFT JOIN Anotaciones a ON a.Centro = c.Identificacion
+GROUP BY z.Codigo, z.Nombre;
+
+-- 10. Zona con más anotaciones (usando la vista anterior).
+--      Mostrar: nombre de la zona, número de centros y número de anotaciones.
+--      Condiciones: la zona con más anotaciones.
+
+SELECT Zona, NumCentros, NumAnotaciones
+FROM vEstadisticasZona
+WHERE NumAnotaciones = (SELECT MAX(NumAnotaciones)
+                        FROM vEstadisticasZona);
