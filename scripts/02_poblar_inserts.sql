@@ -457,7 +457,7 @@ INSERT INTO Informes (oid_Visita, Prioridad, Observacion) VALUES
     (6, 'baja', 'Centro sin incidencias; plan de convivencia actualizado.'),
     (7, 'alta', 'Falta una plaza de Matemáticas sin cubrir; se traslada a la delegación.'),
     (8, 'alta', 'Los grupos de 1.º ESO superan la ratio; se solicita un desdoble.'),
-    (9, NULL, 'Visita de seguimiento; pendiente de valorar la escolarización de alumnado nuevo.'),
+    (9, 'urgente', 'Visita de seguimiento; pendiente de valorar la escolarización de alumnado nuevo.'),
     (16, 'media', 'El transporte escolar llega con retraso; se informa a la empresa adjudicataria.'),
     (18, 'alta', 'Se detectan deficiencias en la señalización de las salidas de emergencia.'),
     (20, 'media', 'Funcionamiento correcto; se recomienda reforzar la vigilancia del patio.'),
