@@ -169,7 +169,7 @@ HAVING AVG(i.Prioridad + 0) >= 3;
 SELECT p.Nombre, p.Apellidos,
        COUNT(*) AS Desplazamientos,
        ROUND(SUM(IF(d.Origen IS NULL, c.KmDesdeCadiz, d.Km)), 2) AS Km, -- sin origen sale de Cádiz; ROUND quita los decimales sueltos del REAL
-       SUM(COALESCE(di.Almuerzo, FALSE)) AS Almuerzos, -- TRUE cuenta como 1
+       SUM(COALESCE(di.Almuerzo, FALSE)) AS Almuerzos, -- TRUE cuenta como 1 (NUMERO DE VECES QUE ALMUERZA)
        SUM(fImporteDieta(d.oid_Visita)) AS Importe -- km * tarifa + plus almuerzo del curso
 FROM Desplazamientos d
 JOIN Visitas v ON v.oid_Visita = d.oid_Visita
