@@ -460,11 +460,16 @@ FROM Citas
 GROUP BY Procedencia
 ORDER BY NumCitas DESC;
 
--- 4.10. Zona con más anotaciones (usando la vista anterior).
---      Mostrar: nombre de la zona, número de centros y número de anotaciones.
---      Condiciones: la zona con más anotaciones.
+-- 4.10. Zona con más anotaciones.
+--      Mostrar: nombre de la zona y número de anotaciones.
+--      Condiciones: la zona con más anotaciones (si hay empate, salen todas las empatadas).
 
-SELECT Zona, NumCentros, NumAnotaciones
-FROM vEstadisticasZona
-WHERE NumAnotaciones = (SELECT MAX(NumAnotaciones)
-                        FROM vEstadisticasZona);
+SELECT z.Nombre AS Zona, COUNT(*) AS Anotaciones
+FROM Zonas z
+JOIN CentrosEducativos c ON c.Zona = z.Codigo
+JOIN Anotaciones a ON a.Centro = c.Identificacion
+GROUP BY z.Codigo, z.Nombre
+HAVING COUNT(*) >= ALL (SELECT COUNT(*)                  -- mayor o igual que el número de anotaciones de todas las zonas
+                        FROM Anotaciones a2
+                        JOIN CentrosEducativos c2 ON c2.Identificacion = a2.Centro
+                        GROUP BY c2.Zona);
